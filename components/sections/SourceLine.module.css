@@ -1,0 +1,23 @@
+.sources {
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 1rem 0 0;
+}
+.sources a {
+  color: var(--fg);
+  text-decoration-color: rgba(243, 241, 234, 0.3);
+  text-underline-offset: 2px;
+}
+.sources a:hover {
+  text-decoration-color: var(--green);
+}
+.tag {
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--yellow);
+}
+.sep {
+  color: var(--line);
+}

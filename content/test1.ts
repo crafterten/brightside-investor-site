@@ -25,7 +25,13 @@ const URL = {
   googleLsa: "https://support.google.com/localservices/answer/7195435?hl=en",
 };
 
-export const TEST1 = {
+export type Test1Content = {
+  question: string;
+  steps: ProblemStep[];
+  result: { verdict: string; note: string };
+};
+
+export const TEST1: Test1Content = {
   question:
     "Do small home-service businesses lose leads they already have because they can't answer every call or keep up online?",
   steps: [
@@ -185,7 +191,7 @@ export const TEST1 = {
         },
       ],
     },
-  ] satisfies ProblemStep[],
+  ],
   result: {
     verdict: "Supported.",
     note: "Businesses miss close to half their calls, most missed callers never hear back, and the gaps are widest after hours and online. Several of these sources sell tools for this problem, so we read the data as strong but not neutral.",
