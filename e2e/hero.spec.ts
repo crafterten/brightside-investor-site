@@ -54,3 +54,12 @@ test("headline is verbatim", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("h1")).toHaveText(HEADLINE);
 });
+
+test.describe("without javascript", () => {
+  test.use({ javaScriptEnabled: false });
+  test("server html shows the final frame", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator("h1")).toHaveCSS("opacity", "1");
+    await expect(page.locator("img[data-hero-logo]")).toHaveCSS("opacity", "1");
+  });
+});

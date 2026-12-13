@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { createDots, crossfadeAlpha, frame, ringRadius, HERO_DURATION_MS, PHASES } from "@/lib/hero/sim";
+import { advanceClock, createDots, crossfadeAlpha, frame, ringRadius, HERO_DURATION_MS, PHASES } from "@/lib/hero/sim";
 import { FakeBusiness } from "./FakeBusiness";
 import styles from "./Hero.module.css";
 
@@ -26,6 +26,7 @@ export function Hero() {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const below = window.scrollY > 0 || window.location.hash.length > 1;
     if (reduced || below) {
+      document.documentElement.classList.remove("hero-anim");
       // first animation frame sees t at the end and marks the hero done
       tRef.current = HERO_DURATION_MS;
       return;
@@ -119,7 +120,7 @@ export function Hero() {
 
     const tick = () => {
       const now = performance.now();
-      tRef.current = Math.min(HERO_DURATION_MS, tRef.current + (now - last));
+      tRef.current = advanceClock(tRef.current, now - last);
       last = now;
       draw(tRef.current);
       if (tRef.current >= HERO_DURATION_MS) {
@@ -155,13 +156,12 @@ export function Hero() {
           srcSet="/brand/atom-512.webp 512w, /brand/atom-1024.webp 1024w"
           sizes="(max-width: 600px) 90vw, 68vh"
           alt="Brightside logo"
-          style={{ opacity: done ? 1 : 0 }}
         />
       </div>
-      <h1 ref={headlineRef} className={styles.headline} style={{ opacity: done ? 1 : 0 }}>
+      <h1 ref={headlineRef} className={styles.headline}>
         {HEADLINE}
       </h1>
-      <div className={styles.cue} style={{ opacity: done ? 1 : 0 }} aria-hidden={!done}>
+      <div className={styles.cue} aria-hidden={!done}>
         Scroll
         <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
           <path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.6" />

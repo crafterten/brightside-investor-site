@@ -60,3 +60,12 @@ describe("crossfadeAlpha", () => {
     expect(crossfadeAlpha(HERO_DURATION_MS)).toBe(1);
   });
 });
+
+describe("advanceClock", () => {
+  it("caps one frame's step so a hidden tab does not skip the intro", async () => {
+    const { advanceClock, MAX_FRAME_MS } = await import("@/lib/hero/sim");
+    expect(advanceClock(0, 6000)).toBe(MAX_FRAME_MS);
+    expect(advanceClock(0, 16)).toBe(16);
+    expect(advanceClock(HERO_DURATION_MS - 5, 16)).toBe(HERO_DURATION_MS);
+  });
+});

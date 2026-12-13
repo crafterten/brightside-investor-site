@@ -27,6 +27,7 @@
   pointer-events: none;
 }
 .business {
+  opacity: 0;
   position: absolute;
   left: 50%;
   top: 50%;
@@ -72,4 +73,15 @@
   .cue svg {
     animation: none;
   }
+}
+
+/* Server HTML shows the final frame. The head script adds .hero-anim when the intro will play,
+   which hides the final-frame pieces until the canvas reveals them. */
+:global(html.hero-anim) [data-hero-state="playing"] .logo,
+:global(html.hero-anim) [data-hero-state="playing"] .headline,
+:global(html.hero-anim) [data-hero-state="playing"] .cue {
+  opacity: 0;
+}
+:global(html.hero-anim) [data-hero-state="playing"] .business {
+  opacity: 1;
 }

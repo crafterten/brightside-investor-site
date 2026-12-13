@@ -84,3 +84,10 @@ export function frame(dots: Dot[], tMs: number): Dot[] {
 export function crossfadeAlpha(tMs: number): number {
   return progress(tMs, PHASES.crossfade);
 }
+
+/** Longest step one frame may take; a tab that was hidden resumes instead of jumping to the end. */
+export const MAX_FRAME_MS = 100;
+
+export function advanceClock(tMs: number, dtMs: number): number {
+  return Math.min(HERO_DURATION_MS, tMs + Math.min(Math.max(dtMs, 0), MAX_FRAME_MS));
+}

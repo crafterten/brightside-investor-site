@@ -13,7 +13,15 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${display.variable} ${text.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${display.variable} ${text.variable}`}>
+      <head>
+        {/* Runs before paint: only hide the hero's final frame when the intro is going to play. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&location.hash.length<2)document.documentElement.classList.add("hero-anim")`,
+          }}
+        />
+      </head>
       <body>{children}</body>
     </html>
   );
