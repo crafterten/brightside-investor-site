@@ -67,7 +67,7 @@ export const TEST3 = {
       rank: 1,
       name: "HVAC",
       price: "$50–$90",
-      photo: { src: null, alt: "HVAC technician servicing an outdoor air conditioning unit" },
+      photo: { src: "/industries/hvac.webp", alt: "HVAC technician servicing an outdoor air conditioning unit" },
       facts: [
         stat(
           "hvac-rank",
@@ -96,7 +96,7 @@ export const TEST3 = {
       rank: 2,
       name: "Plumbing",
       price: "$40–$75",
-      photo: { src: null, alt: "Plumber repairing pipes under a sink" },
+      photo: { src: "/industries/plumbing.webp", alt: "Plumber repairing pipes under a sink" },
       facts: [
         stat(
           "plumb-emergency",
@@ -128,7 +128,7 @@ export const TEST3 = {
       rank: 3,
       name: "Roofing and storm restoration",
       price: "$75–$150",
-      photo: { src: null, alt: "Roofing crew replacing shingles on a house" },
+      photo: { src: "/industries/roofing.webp", alt: "Roofing crew replacing shingles on a house" },
       facts: [
         stat(
           "roof-hail",
@@ -153,7 +153,7 @@ export const TEST3 = {
       rank: 4,
       name: "Pest control and termites",
       price: "$30–$60",
-      photo: { src: null, alt: "Pest control technician treating the outside of a home" },
+      photo: { src: "/industries/pest.webp", alt: "Pest control technician treating the outside of a home" },
       facts: [
         stat(
           "pest-rank",
@@ -185,7 +185,7 @@ export const TEST3 = {
       rank: 5,
       name: "Damage restoration",
       price: "$100–$175",
-      photo: { src: null, alt: "Restoration crew drying out a water-damaged room" },
+      photo: { src: "/industries/restoration.webp", alt: "Restoration crew drying out a water-damaged room" },
       facts: [
         stat(
           "resto-lsa",
@@ -207,7 +207,7 @@ export const TEST3 = {
       rank: 6,
       name: "Electrical",
       price: "$40–$75",
-      photo: { src: null, alt: "Electrician working on a breaker panel" },
+      photo: { src: "/industries/electrical.webp", alt: "Electrician working on a breaker panel" },
       facts: [
         stat(
           "elec-count",

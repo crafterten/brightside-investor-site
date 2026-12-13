@@ -50,3 +50,13 @@ describe("test 3 content", () => {
     expect(doc).toContain(TEST3.result.note);
   });
 });
+
+describe("test 3 photos", () => {
+  it("every industry has a photo file", async () => {
+    const { existsSync } = await import("node:fs");
+    for (const ind of TEST3.industries) {
+      expect(ind.photo.src, ind.name).toBeTruthy();
+      expect(existsSync("public" + ind.photo.src), ind.photo.src!).toBe(true);
+    }
+  });
+});
