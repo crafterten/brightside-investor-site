@@ -26,8 +26,8 @@ export function Hero() {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const below = window.scrollY > 0 || window.location.hash.length > 1;
     if (reduced || below) {
+      // first animation frame sees t at the end and marks the hero done
       tRef.current = HERO_DURATION_MS;
-      setDone(true);
       return;
     }
     document.documentElement.dataset.scrollLocked = "true";
