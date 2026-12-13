@@ -9,4 +9,6 @@ export type Stat = {
   investorLine: string;
   tags: SourceTag[];
   sources: Source[];
+  /** Where docLine is quoted from: the investor doc (default) or the BrightSite research file. */
+  origin?: "doc" | "brightsite";
 };
