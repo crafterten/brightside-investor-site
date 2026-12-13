@@ -1,0 +1,23 @@
+.section {
+  min-height: 100vh;
+  padding: 18vh 8vw;
+  border-top: 1px solid var(--line);
+}
+.eyebrow {
+  font-family: var(--font-text);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin: 0 0 1rem;
+}
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 6vw, 5rem);
+  line-height: 1;
+  margin: 0;
+}
+.placeholder {
+  color: var(--muted);
+  margin-top: 1.5rem;
+}
