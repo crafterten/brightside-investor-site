@@ -18,7 +18,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* Runs before paint: only hide the hero's final frame when the intro is going to play. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&location.hash.length<2)document.documentElement.classList.add("hero-anim")`,
+            __html: `if(location.hash.length<2)document.documentElement.classList.add("hero-anim")`,
           }}
         />
       </head>

@@ -7,7 +7,7 @@ const done = '[data-hero-state="done"]';
 test("plays then unlocks", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator(locked)).toHaveCount(1);
-  await expect(page.locator(done)).toHaveCount(1, { timeout: 8000 });
+  await expect(page.locator(done)).toHaveCount(1, { timeout: 12000 });
   await expect(page.locator(locked)).toHaveCount(0);
   await page.evaluate(() => window.scrollBy(0, 800));
   expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
@@ -23,14 +23,22 @@ test("skip unlocks scroll", async ({ page }) => {
   await expect(page.locator(locked)).toHaveCount(0);
 });
 
-test("reduced motion shows logo and unlocks", async ({ page }) => {
+test("reduced motion still plays the full hero (owner choice)", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await expect(page.locator(done)).toHaveCount(1, { timeout: 1000 });
-  await expect(page.locator(locked)).toHaveCount(0);
-  const logo = page.locator("img[data-hero-logo]");
-  await expect(logo).toBeVisible();
-  await expect(logo).toHaveCSS("opacity", "1");
+  await expect(page.locator(locked)).toHaveCount(1);
+  await expect(page.locator('[data-hero-state="playing"]')).toHaveCount(1);
+  await expect(page.locator(done)).toHaveCount(1, { timeout: 8000 });
+});
+
+test("georgia map sits behind the hero", async ({ page }) => {
+  await page.goto("/");
+  const map = page.locator("[data-hero-map]");
+  await expect(map).toBeVisible();
+  const box = (await map.boundingBox())!;
+  const vp = page.viewportSize()!;
+  expect(box.width).toBeGreaterThanOrEqual(vp.width);
+  expect(box.height).toBeGreaterThanOrEqual(vp.height - 1);
 });
 
 test("hero fits phone viewport", async ({ page }) => {

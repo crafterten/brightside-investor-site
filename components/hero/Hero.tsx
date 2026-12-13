@@ -23,9 +23,9 @@ export function Hero() {
 
   // Decide before paint whether to lock scroll.
   useLayoutEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Owner choice: the full intro plays for everyone, including reduced-motion users.
     const below = window.scrollY > 0 || window.location.hash.length > 1;
-    if (reduced || below) {
+    if (below) {
       document.documentElement.classList.remove("hero-anim");
       // first animation frame sees t at the end and marks the hero done
       tRef.current = HERO_DURATION_MS;
@@ -142,6 +142,17 @@ export function Hero() {
 
   return (
     <header className={styles.hero} data-hero-state={done ? "done" : "playing"}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        data-hero-map
+        className={styles.map}
+        src="/hero/georgia-map-2560.webp"
+        srcSet="/hero/georgia-map-1280.webp 1280w, /hero/georgia-map-2560.webp 2560w"
+        sizes="100vw"
+        alt=""
+        aria-hidden="true"
+      />
+      <div className={styles.shade} aria-hidden="true" />
       <div ref={stageRef} className={styles.stage} data-hero-stage>
         <canvas ref={canvasRef} className={styles.canvas} aria-hidden="true" />
         <div ref={businessRef} className={styles.business}>

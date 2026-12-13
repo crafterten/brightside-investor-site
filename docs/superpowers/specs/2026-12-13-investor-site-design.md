@@ -38,7 +38,8 @@ There is no funding ask on the page yet.
 - Scene: a fake Georgia home-service business at the center. Missed customers appear around it as red dots. A hollow green circle sweeps/closes around them and pulls them into the business; each dot turns green as it is caught.
 - Ends by resolving into the atom logo (owner approved this as part of the outline). Owner decision 2a: no vector redraw. The dot animation ends aligned to the layout of the real PNG render, then crossfades into it. Ship resized/compressed copies (WebP, phone and desktop sizes) of the 2 MB render. Then scrolling unlocks (with a visible scroll cue).
 - Headline: "Welcome to the Brightside, we catch the leads you drop."
-- Respect `prefers-reduced-motion`: show the final frame and unlock immediately.
+- Owner decision (2026-12-13): the full intro plays for everyone, including users with `prefers-reduced-motion` set.
+- Backdrop: owner-supplied satellite map of metro Atlanta (`assets/georgia-map-source.png`), full-bleed, darkened, with a slow push-in during the intro.
 - Provide a skip (click/keypress/scroll attempt fast-forwards) so a returning investor is not stuck.
 
 ### Intro: "Our hypothesis tests"
