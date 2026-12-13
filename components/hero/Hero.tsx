@@ -1,0 +1,172 @@
+"use client";
+
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { createDots, crossfadeAlpha, frame, ringRadius, HERO_DURATION_MS, PHASES } from "@/lib/hero/sim";
+import { FakeBusiness } from "./FakeBusiness";
+import styles from "./Hero.module.css";
+
+const HEADLINE = "Welcome to the Brightside, we catch the leads you drop.";
+const DOT_COUNT = 24;
+const RED = "#ff0052";
+const GREEN = "#00c68d";
+
+const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
+
+export function Hero() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const logoRef = useRef<HTMLImageElement>(null);
+  const businessRef = useRef<HTMLDivElement>(null);
+  const headlineRef = useRef<HTMLHeadingElement>(null);
+  const tRef = useRef(0);
+  const [done, setDone] = useState(false);
+
+  // Decide before paint whether to lock scroll.
+  useLayoutEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const below = window.scrollY > 0 || window.location.hash.length > 1;
+    if (reduced || below) {
+      tRef.current = HERO_DURATION_MS;
+      setDone(true);
+      return;
+    }
+    document.documentElement.dataset.scrollLocked = "true";
+    return () => {
+      delete document.documentElement.dataset.scrollLocked;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (done) delete document.documentElement.dataset.scrollLocked;
+  }, [done]);
+
+  // Any attempt to interact during the intro fast-forwards it.
+  useEffect(() => {
+    if (done) return;
+    const skip = () => {
+      tRef.current = HERO_DURATION_MS;
+    };
+    const events = ["wheel", "touchmove", "keydown", "pointerdown"] as const;
+    events.forEach((e) => window.addEventListener(e, skip, { passive: true }));
+    return () => events.forEach((e) => window.removeEventListener(e, skip));
+  }, [done]);
+
+  useEffect(() => {
+    const canvas = canvasRef.current!;
+    const stage = stageRef.current!;
+    const ctx = canvas.getContext("2d")!;
+    const dots = createDots(11, DOT_COUNT);
+    let raf = 0;
+    let last = performance.now();
+    let size = 0;
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      size = stage.clientWidth;
+      canvas.width = size * dpr;
+      canvas.height = size * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+    const ro = new ResizeObserver(resize);
+    ro.observe(stage);
+
+    const draw = (t: number) => {
+      ctx.clearRect(0, 0, size, size);
+      const fade = 1 - crossfadeAlpha(t);
+      const settle = clamp01((t - PHASES.settle[0]) / (PHASES.settle[1] - PHASES.settle[0]));
+      const dotR = Math.max(3, size * 0.013);
+
+      // hollow green ring
+      if (t >= PHASES.sweep[0] && settle < 1) {
+        ctx.globalAlpha = (1 - settle) * clamp01((t - PHASES.sweep[0]) / 300);
+        ctx.strokeStyle = GREEN;
+        ctx.lineWidth = Math.max(2, size * 0.008);
+        ctx.beginPath();
+        ctx.arc(size / 2, size / 2, ringRadius(t) * size, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      frame(dots, t).forEach((d, i) => {
+        const appear = clamp01((t - (i / DOT_COUNT) * PHASES.spawn[1] * 0.8) / 250);
+        if (appear <= 0) return;
+        const x = d.x * size;
+        const y = d.y * size;
+        ctx.globalAlpha = appear * fade;
+        // missed-call pulse on red dots
+        if (d.color === "red") {
+          const p = ((t + i * 137) % 1200) / 1200;
+          ctx.strokeStyle = RED;
+          ctx.lineWidth = 1.5;
+          ctx.globalAlpha = appear * fade * (1 - p) * 0.6;
+          ctx.beginPath();
+          ctx.arc(x, y, dotR * (1 + p * 2.2), 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.globalAlpha = appear * fade;
+        }
+        ctx.fillStyle = d.color === "red" ? RED : GREEN;
+        ctx.beginPath();
+        ctx.arc(x, y, dotR, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+
+      if (logoRef.current) logoRef.current.style.opacity = String(crossfadeAlpha(t));
+      if (businessRef.current) businessRef.current.style.opacity = String(1 - settle);
+      if (headlineRef.current)
+        headlineRef.current.style.opacity = String(clamp01((t - PHASES.crossfade[0]) / 600));
+    };
+
+    const tick = () => {
+      const now = performance.now();
+      tRef.current = Math.min(HERO_DURATION_MS, tRef.current + (now - last));
+      last = now;
+      draw(tRef.current);
+      if (tRef.current >= HERO_DURATION_MS) {
+        setDone(true);
+        return;
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+
+    const redrawOnResize = new ResizeObserver(() => draw(tRef.current));
+    redrawOnResize.observe(stage);
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      redrawOnResize.disconnect();
+    };
+  }, []);
+
+  return (
+    <header className={styles.hero} data-hero-state={done ? "done" : "playing"}>
+      <div ref={stageRef} className={styles.stage} data-hero-stage>
+        <canvas ref={canvasRef} className={styles.canvas} aria-hidden="true" />
+        <div ref={businessRef} className={styles.business}>
+          <FakeBusiness />
+        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          ref={logoRef}
+          data-hero-logo
+          className={styles.logo}
+          src="/brand/atom-1024.webp"
+          srcSet="/brand/atom-512.webp 512w, /brand/atom-1024.webp 1024w"
+          sizes="(max-width: 600px) 90vw, 68vh"
+          alt="Brightside logo"
+          style={{ opacity: done ? 1 : 0 }}
+        />
+      </div>
+      <h1 ref={headlineRef} className={styles.headline} style={{ opacity: done ? 1 : 0 }}>
+        {HEADLINE}
+      </h1>
+      <div className={styles.cue} style={{ opacity: done ? 1 : 0 }} aria-hidden={!done}>
+        Scroll
+        <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+          <path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.6" />
+        </svg>
+      </div>
+    </header>
+  );
+}
