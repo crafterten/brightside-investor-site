@@ -1,16 +1,12 @@
 "use client";
 
 import { useRef, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
 import { TEST1 } from "@/content/test1";
 import { problemVisual, STEP_COUNT, type CellState } from "@/lib/test1/visual";
 import { SourceLine } from "./SourceLine";
 import shell from "./SectionShell.module.css";
-import styles from "./ProblemSection.module.css";
-
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+import styles from "./Scrolly.module.css";
+import { useScrollPin } from "@/lib/useScrollPin";
 
 // Material Design "call" glyph (Apache 2.0), 24x24
 const HANDSET =
@@ -35,20 +31,7 @@ export function ProblemSection() {
   const [progress, setProgress] = useState(0);
   const v = problemVisual(progress);
 
-  useGSAP(
-    () => {
-      ScrollTrigger.create({
-        trigger: pinRef.current,
-        start: "top top",
-        end: () => "+=" + window.innerHeight * STEP_COUNT,
-        pin: true,
-        scrub: true,
-        invalidateOnRefresh: true,
-        onUpdate: (self) => setProgress(self.progress * STEP_COUNT),
-      });
-    },
-    { scope: pinRef },
-  );
+  useScrollPin(pinRef, STEP_COUNT, setProgress);
 
   return (
     <section id="problem" className={styles.section} aria-labelledby="problem-title">

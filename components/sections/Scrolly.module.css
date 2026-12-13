@@ -179,3 +179,36 @@
     font-size: 1.2rem;
   }
 }
+
+.serviceTag {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6f9bff;
+  margin: 0 0 0.4rem;
+}
+.serviceLine {
+  font-size: 0.98rem;
+  line-height: 1.45;
+  color: var(--fg);
+  margin: 0 0 1.1rem;
+  padding-left: 0.8rem;
+  border-left: 2px solid var(--blue);
+}
+.verdictPartial {
+  color: var(--yellow);
+}
+.scene {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.scene text {
+  font-family: var(--font-text), sans-serif;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  pointer-events: none;
+}
+.scene g {
+  transition: opacity 0.3s ease;
+}

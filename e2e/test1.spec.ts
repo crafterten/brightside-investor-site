@@ -1,6 +1,8 @@
 import { test, expect, type Page } from "@playwright/test";
 
 async function scrollToStep(page: Page, k: number) {
+  if (await page.evaluate(() => !!document.documentElement.classList.contains("js")))
+    await page.locator(".pin-spacer > [data-test1-pin]").waitFor({ state: "attached" });
   await page.evaluate((k) => {
     const el = document.querySelector("[data-test1-pin]")!.parentElement!; // pin spacer (or section without JS)
     const top = el.getBoundingClientRect().top + window.scrollY;

@@ -1,6 +1,7 @@
 import { SECTIONS } from "@/content/sections";
 import { IntroSection } from "./IntroSection";
 import { ProblemSection } from "./ProblemSection";
+import { ServiceSection } from "./ServiceSection";
 import { SectionShell } from "./SectionShell";
 import styles from "./SectionShell.module.css";
 
@@ -10,6 +11,7 @@ export function StorySections() {
       {SECTIONS.map((s) => {
         if (s.id === "intro") return <IntroSection key={s.id} />;
         if (s.id === "problem") return <ProblemSection key={s.id} />;
+        if (s.id === "service") return <ServiceSection key={s.id} />;
         return (
           <SectionShell key={s.id} id={s.id} title={s.title} number={s.number}>
             <p className={styles.placeholder}>Coming next.</p>
