@@ -13,7 +13,7 @@ async function scrollToStep(page: Page, k: number) {
 test("each step activates as you scroll", async ({ page }) => {
   await page.goto("/#brand-identity");
   await expect(page.locator("[data-test7-pin]")).toBeVisible();
-  for (const k of [0, 1, 2, 3, 4]) {
+  for (const k of [0, 1, 2, 3]) {
     await scrollToStep(page, k);
     await expect(page.locator("[data-test7-pin]")).toHaveAttribute("data-test7-step", String(k));
     await expect(page.locator(`[data-test7-card="${k}"]`)).toHaveCSS("opacity", "1");
@@ -26,7 +26,7 @@ test("each step activates as you scroll", async ({ page }) => {
 test("test7 phone layout", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/#brand-identity");
-  for (const k of [0, 2, 4]) {
+  for (const k of [0, 2, 3]) {
     await scrollToStep(page, k);
     await expect(page.locator("[data-test7-pin]")).toHaveAttribute("data-test7-step", String(k));
     const v = (await page.locator("[data-test7-visual]").boundingBox())!;
@@ -41,7 +41,7 @@ test.describe("without javascript", () => {
   test.use({ javaScriptEnabled: false });
   test("test7 without js shows every card and source", async ({ page }) => {
     await page.goto("/");
-    for (const k of [0, 1, 2, 3, 4]) {
+    for (const k of [0, 1, 2, 3]) {
       const card = page.locator(`[data-test7-card="${k}"]`);
       await expect(card).toBeVisible();
     }

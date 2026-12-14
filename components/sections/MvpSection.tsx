@@ -36,9 +36,6 @@ export function MvpSection() {
       <div className={styles.grid}>
         <figure className={styles.browser} data-mvp-browser>
           <div className={styles.bar}>
-            <i />
-            <i />
-            <i />
             <span className={styles.address}>{TEST5.url ?? "brightside website"}</span>
           </div>
           <div className={styles.page}>

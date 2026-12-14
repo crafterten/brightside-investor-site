@@ -249,9 +249,9 @@ export const TEST2: Test2Content = {
     },
     {
       id: "speed",
-      headline: "Answering fast is what turns these customers into leads.",
+      headline: "Answering fast is what turns customers into leads.",
       detail:
-        "Firms that tried to reach an online lead within an hour were nearly 7x as likely to qualify it as firms an hour slower, and 60x+ as likely as firms waiting 24+ hours. Raising answer, lead and conversion rates by 5 points each yields about 38% more jobs from the same calls.",
+        "Firms that tried to reach an online lead within an hour were nearly 7x as likely to qualify it as firms an hour slower, and 60x+ as likely as firms waiting 24+ hours.",
       stats: [
         {
           id: "hbr-7x",
@@ -262,23 +262,11 @@ export const TEST2: Test2Content = {
           tags: ["Academic"],
           sources: [{ name: "HBR, Oldroyd et al. 2011 (BYU record)", url: "https://scholarsarchive.byu.edu/facpub/9711" }],
         },
-        {
-          id: "invoca-38",
-          docLine: "Raising answer, lead and conversion rates by 5 points each yields about 38% more jobs from the same calls",
-          investorLine: "Raising answer, lead and conversion rates by 5 points each yields about 38% more jobs.",
-          tags: ["Business"],
-          sources: [
-            {
-              name: "Invoca",
-              url: "https://www.invoca.com/blog/why-home-services-brands-pay-to-generate-demand-they-never-convert",
-            },
-          ],
-        },
       ],
     },
   ],
   result: {
     verdict: "Partly supported.",
-    note: "The research on answering fast is strong, and some of it is academic. The rest shows how customers search, book and decide who to trust. It doesn't yet show a business getting more leads after adding these services. Our first clients will give us that number.",
+    note: "The research on answering fast is strong, and some of it is academic. The rest shows how customers search, book, and how they find who to trust. It doesn't yet show a business getting more leads after adding these services. Our first clients will give us that number.",
   },
 };

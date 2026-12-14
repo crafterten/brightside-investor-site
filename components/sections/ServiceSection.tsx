@@ -40,7 +40,7 @@ export function ServiceSection() {
       <div ref={pinRef} className={styles.pin} data-test2-pin data-test2-step={v.step}>
         <div className={styles.visual} data-test2-visual aria-hidden="true">
           <p className={styles.caption}>
-            {v.active >= 0 ? TEST2.groups[v.active].service : v.active === -1 ? "Every line, answered fast" : "\u00a0"}
+            {v.active >= 0 ? TEST2.groups[v.active].service : v.active === -1 ? "Answering fast" : "\u00a0"}
           </p>
           <div className={styles.canvas}>
             <svg viewBox="0 0 100 100" className={styles.scene}>

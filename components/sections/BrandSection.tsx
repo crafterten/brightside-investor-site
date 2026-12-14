@@ -21,6 +21,8 @@ export function BrandSection() {
   useScrollPin(pinRef, TEST7_STEPS, setProgress);
   const cx = G.cx * 100;
   const cy = G.cy * 100;
+  const nx = G.nucleusCenter.x * 100;
+  const ny = G.nucleusCenter.y * 100;
   const sw = v.swatches;
 
   return (
@@ -35,7 +37,7 @@ export function BrandSection() {
 
       <div ref={pinRef} className={styles.pin} data-test7-pin data-test7-step={v.step}>
         <div className={styles.visual} data-test7-visual aria-hidden="true">
-          <p className={styles.caption}>{v.step === 4 ? "Color scheme" : "The logo"}</p>
+          <p className={styles.caption}>{v.step === 3 ? "Logo and color scheme" : "The logo"}</p>
           <div className={styles.canvas}>
             <div
               className={b.logoWrap}
@@ -47,13 +49,13 @@ export function BrandSection() {
                 <defs>
                   <mask id="nucleus-hole">
                     <rect width="100" height="100" fill="white" />
-                    <circle cx={cx} cy={cy} r={G.nucleus * 100} fill="black" />
+                    <circle cx={nx} cy={ny} r={G.nucleus * 100} fill="black" />
                   </mask>
                 </defs>
-                <rect width="100" height="100" fill="#07090f" opacity={0.82 * v.spotlight} mask="url(#nucleus-hole)" />
+                <rect width="100" height="100" fill="#000" opacity={0.82 * v.spotlight} mask="url(#nucleus-hole)" />
                 <circle
-                  cx={cx}
-                  cy={cy}
+                  cx={nx}
+                  cy={ny}
                   r={G.nucleus * 100 + 1}
                   className={b.nucleusRing}
                   style={{ opacity: v.spotlight }}
@@ -106,25 +108,13 @@ export function BrandSection() {
             <li key={k} className={styles.card} data-test7-card={k} data-active={k === v.step ? "true" : "false"}>
               {s.quote ? (
                 <>
-                  <p className={styles.serviceTag}>{s.headline}</p>
+                  <p className={`${styles.serviceTag} ${b.propTag}`}>{s.headline}</p>
                   <blockquote className={b.quote}>{TEST7.valueProp}</blockquote>
                 </>
               ) : (
                 <h3 className={styles.headline}>{s.headline}</h3>
               )}
               {s.detail && <p className={styles.detail}>{s.detail}</p>}
-              {s.swatches && (
-                <ul className={b.meanings}>
-                  {TEST7.swatches.map((c) => (
-                    <li key={c.hex}>
-                      <i style={{ background: c.hex }} />
-                      <span>
-                        <strong>{c.name}.</strong> {c.means}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              )}
             </li>
           ))}
         </ol>

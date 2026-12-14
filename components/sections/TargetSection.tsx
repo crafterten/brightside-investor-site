@@ -124,7 +124,6 @@ export function TargetSection() {
                       {TEST3.caution.items.map((c) => (
                         <li key={c.name}>
                           <strong>{c.name}.</strong> {c.stat.investorLine}
-                          {c.stat.tags.includes("Unsourced") && <span className={room.unsourced}> No source found.</span>}
                         </li>
                       ))}
                     </ul>

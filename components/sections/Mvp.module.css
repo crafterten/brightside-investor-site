@@ -29,14 +29,7 @@
   padding: 0.7rem 0.9rem;
   background: #161c2c;
 }
-.bar i {
-  width: 0.65rem;
-  height: 0.65rem;
-  border-radius: 50%;
-  background: #2c3550;
-}
 .address {
-  margin-left: 0.8rem;
   flex: 1;
   padding: 0.3rem 0.8rem;
   border-radius: 6px;

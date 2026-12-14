@@ -12,10 +12,13 @@ describe("test 7 brand identity", () => {
   it("labels the three orbits with the three verbs of the value proposition", () => {
     for (const r of TEST7.rings) expect(TEST7.valueProp.toLowerCase()).toContain(r.toLowerCase());
   });
-  it("explains exactly the site palette", () => {
+  it("shows exactly the site palette, without written meanings", () => {
     const css = readFileSync("app/globals.css", "utf8").toLowerCase();
     expect(TEST7.swatches).toHaveLength(4);
-    for (const s of TEST7.swatches) expect(css, s.name).toContain(s.hex.toLowerCase());
+    for (const s of TEST7.swatches) {
+      expect(css, s.name).toContain(s.hex.toLowerCase());
+      expect(s).not.toHaveProperty("means");
+    }
   });
   it("has one card per step", () => expect(TEST7.steps).toHaveLength(TEST7_STEPS));
   it("spotlights the nucleus in step 1 only", () => {
@@ -27,11 +30,19 @@ describe("test 7 brand identity", () => {
     const mid = brandVisual(2.25).rings;
     expect(mid[0]).toBeGreaterThan(mid[2]);
     expect(brandVisual(3).rings).toEqual([1, 1, 1]);
-    expect(brandVisual(4).rings).toEqual([1, 1, 1]);
   });
-  it("brings the swatches in during the last step", () => {
-    expect(brandVisual(4).swatches).toBe(0);
-    expect(brandVisual(5).swatches).toBe(1);
-    expect(brandVisual(5).rings).toEqual([0, 0, 0]);
+  it("ends on the people as leads, with the swatches under the logo", () => {
+    expect(TEST7_STEPS).toBe(4);
+    expect(TEST7.steps[3].headline).toBe("The people are the leads.");
+    expect(TEST7.steps[3].swatches).toBe(true);
+    expect(brandVisual(3).swatches).toBe(0);
+    expect(brandVisual(4).swatches).toBe(1);
+    expect(brandVisual(4).figures).toBe(1);
+    expect(brandVisual(4).rings).toEqual([0, 0, 0]);
+  });
+  it("centres the spotlight on the nucleus as measured in the render", async () => {
+    const { LOGO_GEOM } = await import("@/lib/test7/visual");
+    expect(LOGO_GEOM.nucleusCenter.y).toBeCloseTo(0.458, 2);
+    expect(LOGO_GEOM.nucleusCenter.x).toBeCloseTo(0.493, 2);
   });
 });

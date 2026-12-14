@@ -144,12 +144,12 @@ export const TEST6 = {
         own(
           "leadDef",
           "a customer whose last contact with the business shows they were going to use the service, or already used it",
-          "A lead is a customer whose last contact with the business shows they were going to use the service, or already used it. Each person counts once, ever.",
+          "A lead is a customer whose last contact with the business shows they were going to use the service, or already used it. Each new person is one lead.",
         ),
         own(
           "credits",
           "Credits apply only to our service and are never refunded, so a client who stops using us loses any unused credit.",
-          "If a billed customer cancels, the client gets a credit on the next Friday charge. Credits are never paid out as cash.",
+          "If a billed customer cancels, the client gets a credit on the next Friday charge, and refunded credits only count toward our service.",
         ),
       ],
     },
@@ -166,7 +166,7 @@ export const TEST6 = {
     {
       headline: "Our prices sit at or below what other lead sellers charge.",
       detail:
-        "We compare against agencies and lead sellers, not Google's ads, because our leads come from more than search. Roofing's top end is the exception.",
+        "We compare against agencies and lead sellers and generally not Google Ads, because it does not fit our niche as well.",
       stats: [
         stat(
           "sd",
@@ -202,9 +202,9 @@ export const TEST6 = {
       ],
     },
     {
-      headline: "Where this pricing can break.",
+      headline: "Where this pricing could break.",
       detail:
-        "Every Friday charge comes with call recordings and a lead log. They settle disputes with the client, and with the bank if a charge is challenged.",
+        "Every Friday charge comes with call recordings and a lead log. The log settles disputes with the client, and with the bank if a charge is challenged.",
       stats: [
         stat(
           "attribution",
@@ -216,7 +216,7 @@ export const TEST6 = {
         stat(
           "terms",
           "Neither pricing model guarantees lead quality; the contract terms do",
-          "No pricing model guarantees lead quality. The terms do, which is why the lead definition is written down.",
+          "That's why we define leads in the terms, so we can refer back to them later if there is a dispute.",
           ["Business"],
           [["The Smarketers", U.smarketers]],
         ),

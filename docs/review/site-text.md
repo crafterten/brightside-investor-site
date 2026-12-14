@@ -19,7 +19,7 @@ Stat lines in cards are rewrites of the doc's numbers; if you change one, keep t
 
 <!-- id: hero.design -->
 **Design notes:**
-Make the logo animated with blender, I have the fbx atom although I am not sure I have the .blend, check 65dd9f46-ac57-4906-8024-5e0f618bd6b6 for transcript on hhow atom was made. make the atom start as small as the green radius and then expand, spinning like an atom, and ending at full radius to the static logo which we have now, preserve the pulling in animation, just make it spin after the green circle is formed
+
 > 
 
 ---
@@ -35,7 +35,7 @@ Make the logo animated with blender, I have the fbx atom although I am not sure 
 
 <!-- id: intro.design -->
 **Design notes:**
-make some red dots like in the hero float around to signify unanswered questions
+
 > 
 
 ---
@@ -45,7 +45,7 @@ make some red dots like in the hero float around to signify unanswered questions
 <!-- id: problem.header -->
 - Test 1
 - Problem
-- Why do small-home service businesses lose leads, and what are they lacking?
+- Why do small home-service businesses lose leads, and what are they lacking?
 
 ### Step 1 of 6
 
@@ -67,7 +67,7 @@ Across 70 million calls in 10 industries, 44% went unanswered with only telecom 
 
 <!-- id: problem.step1.design -->
 **Design notes:**
-make the subtext that is in grey right now in a brighter and slightly larger font and do this for all steps, also remove the x/6 green text, also make background black rather than dark blue
+
 > 
 
 ### Step 2 of 6
@@ -84,7 +84,7 @@ make the subtext that is in grey right now in a brighter and slightly larger fon
 <!-- id: problem.step2.card -->
 **69% of missed business calls get no callback within 48 hours.**
 
-That figure covers more than 16 million calls; 66% of callers hang up when they hit voicemail, and 51% stop after contacting one provider.
+That figure covers more than 16 million calls; 66% of callers hang up when nobody answers, and 51% stop after contacting one provider.
 
 *Sources: BUSINESS Quo · BUSINESS Invoca survey, via Stealth Agents*
 
@@ -107,7 +107,7 @@ That figure covers more than 16 million calls; 66% of callers hang up when they 
 <!-- id: problem.step3.card -->
 **18% of calls go unanswered on weekdays and 41% on weekends.**
 
-Nearly 1 in 8 trades calls (10.7% to 12.1%) happen after business hours or on weekends, and most contractors hang up new calls after 5 p.m.
+Nearly 1 in 8 trades calls (10.7% to 12.1%) happen after business hours or on weekends, and most contractors stop answering new calls after 5 p.m.
 
 *Sources: BUSINESS ServiceTitan · BUSINESS ServiceTitan · BUSINESS ServiceTitan*
 
@@ -146,20 +146,20 @@ A missed call is unlikely to ever turn into a lead.
 **Visual**
 
 <!-- id: problem.step5.visual -->
-- Share of small businesses | Have a Google Business Profile | 85% | Keep it up | 35% | Have an active website | 41%
+- Share of small businesses | Have a website | 83% | Keep it up | 41% | Have a Google Business Profile | 85% | Keep it up | 35%
 
 **Card**
 
 <!-- id: problem.step5.card -->
-**85% of small businesses have a Google Business Profile, but only 35% keep it up, and only 41% have an active website.**
+**83% of small businesses have a website and 85% have a Google Business Profile, but only 41% and 35% actively keep them up.**
 
 Customers decide fast: 75% choose a local business in under 30 minutes, and 72% look at three or fewer businesses.
 
-*Sources: BUSINESS BrightLocal SMB Marketing Report 2026*
+*Sources: BUSINESS Clutch, State of Small Business Websites 2025 · BUSINESS BrightLocal SMB Marketing Report 2026*
 
 <!-- id: problem.step5.design -->
 **Design notes:**
-This data is unlikely to be true, send an agent to double check it or do it yourself, whichever is faster
+
 > 
 
 ### Step 6 of 6
@@ -176,7 +176,7 @@ This data is unlikely to be true, send an agent to double check it or do it your
 <!-- id: problem.step6.card -->
 **Missed calls now cost money directly.**
 
-Since October 1, 2026, Google bills Local Services Ads for business-hours calls nobody answers if it hits voicemail.  
+Since October 1, 2026, Google bills Local Services Ads for business-hours calls nobody answers, including ones that go to voicemail, once the caller stays on the line past 20 seconds. In the 30 days before September 4, 2026, 65.9% of abandoned calls from these ads rang that long.
 
 *Sources: BUSINESS Google LSA help · BUSINESS Search Engine Land · BUSINESS ServiceTitan*
 
@@ -190,7 +190,7 @@ Since October 1, 2026, Google bills Local Services Ads for business-hours calls 
 <!-- id: problem.result -->
 - Result
 - Supported.
-- Businesses miss close to half their calls, most missed callers never hear back, and the largest problems are after hours and online. 
+- Businesses miss close to half their calls, most missed callers never hear back, and the gaps are widest after hours and online. Several of these sources sell tools for this problem, so we read the data as strong but not neutral.
 
 <!-- id: problem.design -->
 **Design notes:**
@@ -220,7 +220,7 @@ Since October 1, 2026, Google bills Local Services Ads for business-hours calls 
 <!-- id: service.step1.card -->
 **Customers reach a business in more ways than a phone call.**
 
-Some ask an AI tool, some look for a website, some hit voicemail, some don't call, and some don't trust a business until they know more.
+Some ask an AI tool, some look for a website, some hit voicemail, some won't call at all, and some don't trust a business they haven't heard of.
 
 <!-- id: service.step1.design -->
 **Design notes:**
@@ -241,7 +241,7 @@ Some ask an AI tool, some look for a website, some hit voicemail, some don't cal
 <!-- id: service.step2.card -->
 **Brightside plugs into the business.**
 
-We audit where each client loses leads, set up only what applies to them, and run it so the owner can be as involved as they choose.
+We review where each client loses leads and set up only what applies to them, then run it so the owner can be as involved as they choose.
 
 <!-- id: service.step2.design -->
 **Design notes:**
@@ -312,7 +312,7 @@ A fast local website with online booking.
 
 **84% of consumers searched for a local business in the past 3 months.**
 
-52% started on Google, and 71% used Google at some point. 96% of homeowners expect a user-friendly, professional website.
+52% started on Google, and 71% used Google at some point. 96% of homeowners expect a user-friendly, professional website, and 80% factor online booking into choosing a pro.
 
 *Sources: BUSINESS BrightLocal · BUSINESS Housecall Pro*
 
@@ -335,11 +335,11 @@ A fast local website with online booking.
 <!-- id: service.step6.card -->
 CUSTOMERS HITTING VOICEMAIL
 
-An AI receptionist for overflow and after-hours calls hands off to a person, and an instant text for every missed call.
+An AI receptionist for overflow and after-hours calls that hands off to a person, plus an instant text on every missed call.
 
-**At Superior Plumbing in Atlanta, an AI agent on overflow and after-hours calls closed 67% of their calls.**
+**At Superior Plumbing in Atlanta, an AI agent on overflow and after-hours calls closed 67%.**
 
-That was 3 points behind human staff. 32.7% of missed callers replied to an automated text, three-quarters within 5 minutes. people still prefer people: 4 in 5 would pick a business where a human answers, which is why the AI only takes calls nobody else can.
+That was 3 points behind human staff. 32.7% of missed callers replied to an automated text, three-quarters within 5 minutes. Callers still prefer people: 4 in 5 would pick a business where a human answers, which is why the AI only takes calls nobody else can.
 
 *Sources: BUSINESS ServiceTitan · OTHER 99 Calls study, via WebTonic · BUSINESS ServiceForge survey, via CMM*
 
@@ -389,11 +389,11 @@ Texts get answered: SMS gets an 11% reply rate within 24 hours, against 1 to 3% 
 <!-- id: service.step8.card -->
 CUSTOMERS WHO DO NOT TRUST YOUR BUSINESS YET
 
-A kept-up Google profile and reviews, and free audits or mockups for people still deciding.
+A kept-up Google profile and reviews, plus free audits or mockups for people still deciding.
 
 **97% of consumers read online reviews.**
 
-41% always read them, up from 29% a year earlier. A complete Google Business Profile makes customers 2.7x more likely to see a business as reputable
+41% always read them, up from 29% a year earlier. A complete Google Business Profile makes customers 2.7x more likely to see a business as reputable, and learning resources convert 27.4% of form viewers against 22.16% for all forms.
 
 *Sources: BUSINESS BrightLocal Local Consumer Review Survey 2026 · BUSINESS BrightLocal · BUSINESS MailerLite*
 
@@ -409,16 +409,16 @@ A kept-up Google profile and reviews, and free audits or mockups for people stil
 **Visual**
 
 <!-- id: service.step9.visual -->
-- Every line, answered fast | Your | business | Asking | AI | Looking for | a website | Hitting | voicemail | Don't want | to call | Don't trust | you yet | Brightside
+- Answering fast | Your | business | Asking | AI | Looking for | a website | Hitting | voicemail | Don't want | to call | Don't trust | you yet | Brightside
 
 **Card**
 
 <!-- id: service.step9.card -->
-**Answering fast is what turns these customers into leads.**
+**Answering fast is what turns customers into leads.**
 
-Firms that tried to reach an online lead within an hour were nearly 7x as likely to qualify it as firms an hour slower, and 60x+ as likely as firms waiting 24+ hours. Raising answer, lead and conversion rates by 5 points each yields about 38% more jobs from the same calls.
+Firms that tried to reach an online lead within an hour were nearly 7x as likely to qualify it as firms an hour slower, and 60x+ as likely as firms waiting 24+ hours.
 
-*Sources: ACADEMIC HBR, Oldroyd et al. 2011 (BYU record) · BUSINESS Invoca*
+*Sources: ACADEMIC HBR, Oldroyd et al. 2011 (BYU record)*
 
 <!-- id: service.step9.design -->
 **Design notes:**
@@ -430,7 +430,7 @@ Firms that tried to reach an online lead within an hour were nearly 7x as likely
 <!-- id: service.result -->
 - Result
 - Partly supported.
-- The research on answering fast is strong, and some of it is academic. The rest shows how customers search, book and decide who to trust. It doesn't yet show a business getting more leads after adding these services. Our first clients will give us that number.
+- The research on answering fast is strong, and some of it is academic. The rest shows how customers search, book, and how they find who to trust. It doesn't yet show a business getting more leads after adding these services. Our first clients will give us that number.
 
 <!-- id: service.design -->
 **Design notes:**
@@ -675,9 +675,9 @@ Suggested price per lead: $40–$75 (our estimate)
 
 - Tree service. The median pay-per-call payout is only $12.21.
 
-- Law firms. Bar rules on paying for referrals can make per-lead billing a problem. No source found.
+- Law firms. Bar rules on paying for referrals can make per-lead billing a problem.
 
-- Dental and medical. Patient-privacy rules add cost and risk to call handling. No source found.
+- Dental and medical. Patient-privacy rules add cost and risk to call handling.
 
 - Roofing, vetted first. Georgia requires no state roofing license, bond or exam, so we check a roofer's reviews before signing them.
 
@@ -1048,9 +1048,9 @@ We carry the risk of a slow week, not the owner.
 <!-- id: pricing.step5.card -->
 **Only real customers count as leads.**
 
-- A lead is a customer whose last contact with the business shows they were going to use the service, or already used it. Each person counts once, ever.
+- A lead is a customer whose last contact with the business shows they were going to use the service, or already used it. Each new person is one lead.
 
-- If a billed customer cancels, the client gets a credit on the next Friday charge. Credits are never paid out as cash.
+- If a billed customer cancels, the client gets a credit on the next Friday charge, and refunded credits only count toward our service.
 
 <!-- id: pricing.step5.design -->
 **Design notes:**
@@ -1092,7 +1092,7 @@ We carry the risk of a slow week, not the owner.
 <!-- id: pricing.step7.card -->
 **Our prices sit at or below what other lead sellers charge.**
 
-We compare against agencies and lead sellers, not Google's ads, because our leads come from more than search. Roofing's top end is the exception.
+We compare against agencies and lead sellers and generally not Google Ads, because it does not fit our niche as well.
 
 - Service Direct lists $60–$255 per plumbing lead and $65–$325 per air-conditioning lead.
 
@@ -1140,13 +1140,13 @@ We compare against agencies and lead sellers, not Google's ads, because our lead
 **Card**
 
 <!-- id: pricing.step9.card -->
-**Where this pricing can break.**
+**Where this pricing could break.**
 
-Every Friday charge comes with call recordings and a lead log. They settle disputes with the client, and with the bank if a charge is challenged.
+Every Friday charge comes with call recordings and a lead log. The log settles disputes with the client, and with the bank if a charge is challenged.
 
 - When it's unclear where a lead came from, paying per result causes more arguments than it solves.
 
-- No pricing model guarantees lead quality. The terms do, which is why the lead definition is written down.
+- That's why we define leads in the terms, so we can refer back to them later if there is a dispute.
 
 *Sources: BUSINESS MarketerHire · BUSINESS The Smarketers*
 
@@ -1176,7 +1176,7 @@ Every Friday charge comes with call recordings and a lead log. They settle dispu
 - Brand identity
 - Does the brand say what we do?
 
-### Step 1 of 5
+### Step 1 of 4
 
 ![brand-identity step 1](shots/brand-identity-step1.png)
 
@@ -1197,7 +1197,7 @@ OUR VALUE PROPOSITION
 
 > 
 
-### Step 2 of 5
+### Step 2 of 4
 
 ![brand-identity step 2](shots/brand-identity-step2.png)
 
@@ -1218,7 +1218,7 @@ The nucleus is the small business we work for. It stays put and keeps doing the 
 
 > 
 
-### Step 3 of 5
+### Step 3 of 4
 
 ![brand-identity step 3](shots/brand-identity-step3.png)
 
@@ -1232,21 +1232,21 @@ The nucleus is the small business we work for. It stays put and keeps doing the 
 <!-- id: brand-identity.step3.card -->
 **Three orbits: generate, recover, deliver.**
 
-The outer ring is where we find new leads, the middle ring is where we win back the ones the business missed, and the inner ring hands them over. We run all three, and they never stop. An owner can step into any ring or leave it to us.
+The outer ring is where we find new leads, the middle ring is where we win back the ones the business missed, and the inner ring hands them over. An owner can step into any ring or leave it to us.
 
 <!-- id: brand-identity.step3.design -->
 **Design notes:**
 
 > 
 
-### Step 4 of 5
+### Step 4 of 4
 
 ![brand-identity step 4](shots/brand-identity-step4.png)
 
 **Visual**
 
 <!-- id: brand-identity.step4.visual -->
-- The logo | Generate | Recover | Deliver
+- Logo and color scheme | Red | #FF0052 | Yellow | #FFD400 | Blue | #0055DA | Green | #00C68D
 
 **Card**
 
@@ -1256,33 +1256,6 @@ The outer ring is where we find new leads, the middle ring is where we win back 
 Each figure on the rings is a customer on the way to the business.
 
 <!-- id: brand-identity.step4.design -->
-**Design notes:**
-
-> 
-
-### Step 5 of 5
-
-![brand-identity step 5](shots/brand-identity-step5.png)
-
-**Visual**
-
-<!-- id: brand-identity.step5.visual -->
-- Color scheme | Red | #FF0052 | Yellow | #FFD400 | Blue | #0055DA | Green | #00C68D
-
-**Card**
-
-<!-- id: brand-identity.step5.card -->
-**The colors tell the same story across this site.**
-
-- Red. A lead that got away. The missed calls in Test 1 and the agency lines we struck in Test 4.
-
-- Yellow. Money and caution. Prices, and results we only partly support.
-
-- Blue. Brightside itself. The orbits in the logo and the ropes in Test 2.
-
-- Green. A lead caught and delivered. It's the one brand color missing from the logo, because a green lead is what the logo is working toward.
-
-<!-- id: brand-identity.step5.design -->
 **Design notes:**
 
 > 
