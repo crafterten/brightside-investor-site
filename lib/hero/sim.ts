@@ -1,5 +1,3 @@
-import { LOGO_ANCHORS } from "./logoAnchors";
-
 export type Dot = { x: number; y: number; color: "red" | "green"; caught: boolean };
 
 export const HERO_DURATION_MS = 5800;
@@ -7,8 +5,13 @@ export const HERO_DURATION_MS = 5800;
 export const PHASES = {
   spawn: [0, 1500],
   sweep: [1500, 4000],
-  settle: [4000, 5000],
-  crossfade: [5000, 5800],
+  /** green ring and dots fade out as the spinning atom fades in at the ring's size */
+  handoff: [4000, 4300],
+  /** pre-rendered atom frames: grows from the ring's size to full while it spins */
+  spin: [4000, 5600],
+  /** last spin frame matches the static logo exactly, so this swap is invisible */
+  crossfade: [5600, 5800],
+  headline: [5200, 5800],
 } as const;
 
 const CENTER = 0.5;
@@ -56,12 +59,11 @@ export function ringRadius(tMs: number): number {
 
 /**
  * Pure: positions and colors of the initial dots at time t.
- * The ring herds dots inward once it reaches them; after the sweep they settle on logo figures.
+ * The ring herds dots inward once it reaches them and holds them on the closed ring.
  */
 export function frame(dots: Dot[], tMs: number): Dot[] {
   const ring = ringRadius(tMs);
-  const settle = easeInOut(progress(tMs, PHASES.settle));
-  return dots.map((d, i) => {
+  return dots.map((d) => {
     const dx = d.x - CENTER;
     const dy = d.y - CENTER;
     const r0 = Math.hypot(dx, dy);
@@ -70,14 +72,23 @@ export function frame(dots: Dot[], tMs: number): Dot[] {
     const r = caught ? Math.min(r0, ring) : r0;
     const hx = CENTER + (dx / r0) * r;
     const hy = CENTER + (dy / r0) * r;
-    const a = LOGO_ANCHORS[i % LOGO_ANCHORS.length];
     return {
-      x: lerp(hx, a.x, settle),
-      y: lerp(hy, a.y, settle),
+      x: hx,
+      y: hy,
       color: caught ? "green" : "red",
       caught,
     };
   });
+}
+
+/** Opacity of the spinning atom; the ring and dots use 1 minus this. */
+export function handoffAlpha(tMs: number): number {
+  return progress(tMs, PHASES.handoff);
+}
+
+/** Which of `count` atom frames to show at time t. */
+export function spinFrame(tMs: number, count: number): number {
+  return Math.round(progress(tMs, PHASES.spin) * (count - 1));
 }
 
 /** Opacity of the real logo PNG over the canvas. */

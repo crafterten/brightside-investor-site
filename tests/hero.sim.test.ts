@@ -3,10 +3,11 @@ import {
   createDots,
   crossfadeAlpha,
   frame,
+  handoffAlpha,
   ringRadius,
+  spinFrame,
   HERO_DURATION_MS,
 } from "@/lib/hero/sim";
-import { LOGO_ANCHORS } from "@/lib/hero/logoAnchors";
 
 const dist = (x: number, y: number) => Math.hypot(x - 0.5, y - 0.5);
 
@@ -41,11 +42,8 @@ describe("frame", () => {
   it("has caught every dot by the end of the sweep", () => {
     expect(frame(dots, 4000).every((d) => d.caught && d.color === "green")).toBe(true);
   });
-  it("lands each dot on a logo figure after settling", () => {
-    frame(dots, 5000).forEach((d, i) => {
-      const a = LOGO_ANCHORS[i % LOGO_ANCHORS.length];
-      expect(Math.hypot(d.x - a.x, d.y - a.y)).toBeLessThan(0.01);
-    });
+  it("holds every dot on the closed ring after the sweep", () => {
+    frame(dots, 5000).forEach((d) => expect(dist(d.x, d.y)).toBeCloseTo(0.12, 5));
   });
   it("does not mutate its input", () => {
     const copy = structuredClone(dots);
@@ -54,9 +52,30 @@ describe("frame", () => {
   });
 });
 
+describe("handoffAlpha", () => {
+  it("brings the spinning atom in once the green ring has closed", () => {
+    expect(handoffAlpha(3999)).toBe(0);
+    expect(handoffAlpha(4300)).toBe(1);
+  });
+});
+
+describe("spinFrame", () => {
+  it("runs the atom frames from the first to the last, in order", () => {
+    expect(spinFrame(4000, 49)).toBe(0);
+    expect(spinFrame(5600, 49)).toBe(48);
+    expect(spinFrame(HERO_DURATION_MS, 49)).toBe(48);
+    let prev = 0;
+    for (let t = 4000; t <= 5600; t += 40) {
+      const f = spinFrame(t, 49);
+      expect(f).toBeGreaterThanOrEqual(prev);
+      prev = f;
+    }
+  });
+});
+
 describe("crossfadeAlpha", () => {
-  it("is 0 before the crossfade and 1 at the end", () => {
-    expect(crossfadeAlpha(4999)).toBe(0);
+  it("swaps in the static logo only after the spin ends", () => {
+    expect(crossfadeAlpha(5599)).toBe(0);
     expect(crossfadeAlpha(HERO_DURATION_MS)).toBe(1);
   });
 });

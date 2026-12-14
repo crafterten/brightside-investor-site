@@ -335,11 +335,11 @@ A fast local website with online booking.
 <!-- id: service.step6.card -->
 CUSTOMERS HITTING VOICEMAIL
 
-An AI receptionist for overflow and after-hours calls that hands off to a person, plus an instant text on every missed call.
+An AI receptionist for overflow and after-hours calls hands off to a person, and an instant text for every missed call.
 
-**At Superior Plumbing in Atlanta, an AI agent on overflow and after-hours calls closed 67%.**
+**At Superior Plumbing in Atlanta, an AI agent on overflow and after-hours calls closed 67% of their calls.**
 
-That was 3 points behind human staff. 32.7% of missed callers replied to an automated text, three-quarters within 5 minutes. Callers still prefer people: 4 in 5 would pick a business where a human answers, which is why the AI only takes calls nobody else can.
+That was 3 points behind human staff. 32.7% of missed callers replied to an automated text, three-quarters within 5 minutes. people still prefer people: 4 in 5 would pick a business where a human answers, which is why the AI only takes calls nobody else can.
 
 *Sources: BUSINESS ServiceTitan · OTHER 99 Calls study, via WebTonic · BUSINESS ServiceForge survey, via CMM*
 

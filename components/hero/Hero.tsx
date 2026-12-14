@@ -1,7 +1,17 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { advanceClock, createDots, crossfadeAlpha, frame, ringRadius, HERO_DURATION_MS, PHASES } from "@/lib/hero/sim";
+import {
+  advanceClock,
+  createDots,
+  crossfadeAlpha,
+  frame,
+  handoffAlpha,
+  ringRadius,
+  spinFrame,
+  HERO_DURATION_MS,
+  PHASES,
+} from "@/lib/hero/sim";
 import { FakeBusiness } from "./FakeBusiness";
 import styles from "./Hero.module.css";
 
@@ -9,6 +19,9 @@ const HEADLINE = "Welcome to the Brightside, we catch the leads you drop.";
 const DOT_COUNT = 24;
 const RED = "#ff0052";
 const GREEN = "#00c68d";
+/** Atom spin frames rendered in Blender from the logo scene; the last one is the static logo. */
+const SPIN_FRAMES = 49;
+const spinSrc = (i: number) => `/hero/atom-spin/f${String(i).padStart(3, "0")}.webp`;
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 
@@ -57,6 +70,12 @@ export function Hero() {
     const stage = stageRef.current!;
     const ctx = canvas.getContext("2d")!;
     const dots = createDots(11, DOT_COUNT);
+    const spin = Array.from({ length: SPIN_FRAMES }, (_, i) => {
+      const img = new Image();
+      img.decoding = "async";
+      img.src = spinSrc(i);
+      return img;
+    });
     let raf = 0;
     let last = performance.now();
     let size = 0;
@@ -74,13 +93,13 @@ export function Hero() {
 
     const draw = (t: number) => {
       ctx.clearRect(0, 0, size, size);
-      const fade = 1 - crossfadeAlpha(t);
-      const settle = clamp01((t - PHASES.settle[0]) / (PHASES.settle[1] - PHASES.settle[0]));
+      const handoff = handoffAlpha(t);
+      const fade = 1 - handoff;
       const dotR = Math.max(3, size * 0.013);
 
       // hollow green ring
-      if (t >= PHASES.sweep[0] && settle < 1) {
-        ctx.globalAlpha = (1 - settle) * clamp01((t - PHASES.sweep[0]) / 300);
+      if (t >= PHASES.sweep[0] && handoff < 1) {
+        ctx.globalAlpha = fade * clamp01((t - PHASES.sweep[0]) / 300);
         ctx.strokeStyle = GREEN;
         ctx.lineWidth = Math.max(2, size * 0.008);
         ctx.beginPath();
@@ -90,7 +109,7 @@ export function Hero() {
 
       frame(dots, t).forEach((d, i) => {
         const appear = clamp01((t - (i / DOT_COUNT) * PHASES.spawn[1] * 0.8) / 250);
-        if (appear <= 0) return;
+        if (appear <= 0 || fade <= 0) return;
         const x = d.x * size;
         const y = d.y * size;
         ctx.globalAlpha = appear * fade;
@@ -110,12 +129,21 @@ export function Hero() {
         ctx.arc(x, y, dotR, 0, Math.PI * 2);
         ctx.fill();
       });
+      // spinning atom: starts the size of the closed ring, ends as the static logo
+      const swap = crossfadeAlpha(t);
+      const img = spin[spinFrame(t, SPIN_FRAMES)];
+      if (handoff > 0 && swap < 1 && img.complete && img.naturalWidth > 0) {
+        ctx.globalAlpha = handoff;
+        ctx.drawImage(img, 0, 0, size, size);
+      }
       ctx.globalAlpha = 1;
 
-      if (logoRef.current) logoRef.current.style.opacity = String(crossfadeAlpha(t));
-      if (businessRef.current) businessRef.current.style.opacity = String(1 - settle);
+      if (logoRef.current) logoRef.current.style.opacity = String(swap);
+      if (businessRef.current) businessRef.current.style.opacity = String(fade);
       if (headlineRef.current)
-        headlineRef.current.style.opacity = String(clamp01((t - PHASES.crossfade[0]) / 600));
+        headlineRef.current.style.opacity = String(
+          clamp01((t - PHASES.headline[0]) / (PHASES.headline[1] - PHASES.headline[0])),
+        );
     };
 
     const tick = () => {
