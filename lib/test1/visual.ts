@@ -89,9 +89,10 @@ export function problemVisual(progress: number): ProblemVisualState {
         step,
         cells: grid(() => "dim"),
         bars: [
+          { label: "Have a website", value: round1(83 * e), color: "blue" },
+          { label: "Keep it up", value: round1(41 * e), color: "yellow" },
           { label: "Have a Google Business Profile", value: round1(85 * e), color: "blue" },
           { label: "Keep it up", value: round1(35 * e), color: "yellow" },
-          { label: "Have an active website", value: round1(41 * e), color: "yellow" },
         ],
         caption: "Share of small businesses",
       };

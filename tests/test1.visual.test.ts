@@ -30,7 +30,12 @@ describe("problemVisual", () => {
     expect(count(4, "yellow")).toBe(3);
   });
   it("shows the online bars", () => {
-    expect(problemVisual(5).bars.map((b) => b.value)).toEqual([85, 35, 41]);
+    expect(problemVisual(5).bars.map((b) => [b.label, b.value])).toEqual([
+      ["Have a website", 83],
+      ["Keep it up", 41],
+      ["Have a Google Business Profile", 85],
+      ["Keep it up", 35],
+    ]);
   });
   it("ends on the 65.9% LSA bar", () => {
     expect(problemVisual(6).bars.map((b) => b.value)).toEqual([65.9]);

@@ -4,6 +4,9 @@ import { TEST1 } from "@/content/test1";
 import { INTRO } from "@/content/intro";
 
 const doc = readFileSync("content/source.md", "utf8").replace(/\\/g, "");
+// stats the owner asked for that are not in the doc; quotes and links saved when checked
+const owner = readFileSync("content/extra/owner-sources.md", "utf8");
+const srcOf = (origin?: string) => (origin === "owner" ? owner : doc);
 
 describe("test 1 content", () => {
   it("asks the approved question", () => {
@@ -25,13 +28,22 @@ describe("test 1 content", () => {
 
   const stats = TEST1.steps.flatMap((s) => s.stats);
 
-  it("every url is in the doc", () => {
-    const urls = new Set(Array.from(doc.matchAll(/\]\((https?:[^)\s]+)\)/g), (m) => m[1]));
-    for (const st of stats) for (const src of st.sources) expect(urls.has(src.url), src.url).toBe(true);
+  it("shows that most small businesses have a website (owner-added Clutch stat)", () => {
+    const st = stats.find((x) => x.id === "website-83");
+    expect(st?.origin).toBe("owner");
+    expect(st?.docLine).toBe("83% of small businesses now have a website");
+  });
+
+  it("every url is in its source", () => {
+    for (const st of stats) {
+      const text = srcOf(st.origin);
+      const urls = new Set(Array.from(text.matchAll(/\]\((https?:[^)\s]+)\)/g), (m) => m[1]));
+      for (const src of st.sources) expect(urls.has(src.url), src.url).toBe(true);
+    }
   });
 
   it("every docLine is quoted verbatim from the doc", () => {
-    for (const st of stats) expect(doc, st.id).toContain(st.docLine);
+    for (const st of stats) expect(srcOf(st.origin), st.id).toContain(st.docLine);
   });
 });
 

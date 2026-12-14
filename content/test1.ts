@@ -1,6 +1,7 @@
 import type { Stat } from "./types";
 
-export type ProblemVisual = "grid-missed" | "grid-callback" | "week" | "voicemail" | "online" | "lsa";
+export type ProblemVisual =
+  "grid-missed" | "grid-callback" | "week" | "voicemail" | "online" | "lsa";
 
 export type ProblemStep = {
   id: string;
@@ -11,12 +12,15 @@ export type ProblemStep = {
 };
 
 const URL = {
-  invocaBench: "https://www.invoca.com/reports/the-invoca-lead-conversion-benchmarks-report-2026",
+  invocaBench:
+    "https://www.invoca.com/reports/the-invoca-lead-conversion-benchmarks-report-2026",
   justcall: "https://justcall.io/blog/missed-call-statistics.html",
   quo: "https://www.quo.com/blog/small-business-callback-statistics/",
-  stealth: "https://stealthagents.com/research/home-services-missed-call-revenue-statistics-2026",
+  stealth:
+    "https://stealthagents.com/research/home-services-missed-call-revenue-statistics-2026",
   stCallTrends: "https://www.servicetitan.com/guides/call-trends-in-the-trades",
-  stSuperior: "https://www.servicetitan.com/blog/bill-joplins-superior-plumbing-ai-virtual-agent",
+  stSuperior:
+    "https://www.servicetitan.com/blog/bill-joplins-superior-plumbing-ai-virtual-agent",
   stWeekend:
     "https://www.servicetitan.com/blog/webinar-recap-mastering-24-7-customer-service-with-scheduling-pros-live-services",
   stLsa: "https://www.servicetitan.com/blog/google-lsa-billing-change",
@@ -44,15 +48,18 @@ export const TEST1: Test1Content = {
       stats: [
         {
           id: "missed-48",
-          docLine: "Home services miss 48% of calls, second only to telecom (49%)",
+          docLine:
+            "Home services miss 48% of calls, second only to telecom (49%)",
           investorLine: "Home-service businesses miss 48% of their calls.",
           tags: ["Business"],
           sources: [{ name: "Invoca 2026, via JustCall", url: URL.justcall }],
         },
         {
           id: "missed-44",
-          docLine: "44% of business calls went unanswered across 70M calls in 10 industries",
-          investorLine: "Across 70 million calls in 10 industries, 44% went unanswered.",
+          docLine:
+            "44% of business calls went unanswered across 70M calls in 10 industries",
+          investorLine:
+            "Across 70 million calls in 10 industries, 44% went unanswered.",
           tags: ["Business"],
           sources: [
             { name: "Invoca 2026 benchmarks", url: URL.invocaBench },
@@ -70,17 +77,23 @@ export const TEST1: Test1Content = {
       stats: [
         {
           id: "callback-69",
-          docLine: "69% of missed business calls get no callback within 48 hours (16M+ calls)",
-          investorLine: "69% of missed business calls get no callback within 48 hours.",
+          docLine:
+            "69% of missed business calls get no callback within 48 hours (16M+ calls)",
+          investorLine:
+            "69% of missed business calls get no callback within 48 hours.",
           tags: ["Business"],
           sources: [{ name: "Quo", url: URL.quo }],
         },
         {
           id: "hangup-66",
-          docLine: "51% of buyers stopped after contacting one provider; 66% hung up when nobody answered",
-          investorLine: "66% hung up when nobody answered, and 51% stopped after contacting one provider.",
+          docLine:
+            "51% of buyers stopped after contacting one provider; 66% hung up when nobody answered",
+          investorLine:
+            "66% hung up when nobody answered, and 51% stopped after contacting one provider.",
           tags: ["Business"],
-          sources: [{ name: "Invoca survey, via Stealth Agents", url: URL.stealth }],
+          sources: [
+            { name: "Invoca survey, via Stealth Agents", url: URL.stealth },
+          ],
         },
       ],
     },
@@ -93,8 +106,10 @@ export const TEST1: Test1Content = {
       stats: [
         {
           id: "weekend-41",
-          docLine: "18% of home-services calls go unanswered on weekdays vs. 41% on weekends",
-          investorLine: "18% of calls go unanswered on weekdays. On weekends, 41% do.",
+          docLine:
+            "18% of home-services calls go unanswered on weekdays vs. 41% on weekends",
+          investorLine:
+            "18% of calls go unanswered on weekdays. On weekends, 41% do.",
           tags: ["Business"],
           sources: [{ name: "ServiceTitan", url: URL.stWeekend }],
         },
@@ -102,14 +117,17 @@ export const TEST1: Test1Content = {
           id: "after-hours",
           docLine:
             "10.7%–12.1% of trades calls (nearly 1 in 8) arrive after hours or on weekends, in every season",
-          investorLine: "Nearly 1 in 8 trades calls arrive after hours or on weekends, in every season.",
+          investorLine:
+            "Nearly 1 in 8 trades calls arrive after hours or on weekends, in every season.",
           tags: ["Business"],
           sources: [{ name: "ServiceTitan", url: URL.stCallTrends }],
         },
         {
           id: "after-5",
-          docLine: "Most contracting businesses effectively stop answering new calls after 5 p.m.",
-          investorLine: "Most contractors stop answering new calls after 5 p.m.",
+          docLine:
+            "Most contracting businesses effectively stop answering new calls after 5 p.m.",
+          investorLine:
+            "Most contractors stop answering new calls after 5 p.m.",
           tags: ["Business"],
           sources: [{ name: "ServiceTitan", url: URL.stSuperior }],
         },
@@ -119,12 +137,12 @@ export const TEST1: Test1Content = {
       id: "voicemail",
       visual: "voicemail",
       headline: "Fewer than 3% of callers leave a voicemail.",
-      detail:
-        "A missed call is unlikely to ever turn into a lead.",
+      detail: "A missed call is unlikely to ever turn into a lead.",
       stats: [
         {
           id: "voicemail-3",
-          docLine: "Fewer than 3% of callers leave a voicemail on a contractor's machine (Invoca data, secondhand)",
+          docLine:
+            "Fewer than 3% of callers leave a voicemail on a contractor's machine (Invoca data, secondhand)",
           investorLine: "Fewer than 3% of callers leave a voicemail.",
           tags: ["Other"],
           sources: [{ name: "Callingly", url: URL.callingly }],
@@ -135,24 +153,43 @@ export const TEST1: Test1Content = {
       id: "online",
       visual: "online",
       headline:
-        "85% of small businesses have a Google Business Profile, but only 35% keep it up, and only 41% have an active website.",
+        "83% of small businesses have a website and 85% have a Google Business Profile, but only 41% and 35% actively keep them up.",
       detail:
         "Customers decide fast: 75% choose a local business in under 30 minutes, and 72% look at three or fewer businesses.",
       stats: [
+        {
+          id: "website-83",
+          origin: "owner",
+          docLine: "83% of small businesses now have a website",
+          investorLine: "83% of small businesses have a website.",
+          tags: ["Business"],
+          sources: [
+            {
+              name: "Clutch, State of Small Business Websites 2025",
+              url: "https://clutch.co/resources/state-of-small-business-websites-2025",
+            },
+          ],
+        },
         {
           id: "gbp-35",
           docLine:
             "85% of small businesses have a Google Business Profile, but only 35% actively keep it up; only 41% have an active website",
           investorLine:
-            "85% of small businesses have a Google Business Profile, but only 35% keep it up, and only 41% have an active website.",
+            "85% of small businesses have a Google Business Profile, but only 35% actively keep it up, and only 41% actively keep up their website.",
           tags: ["Business"],
-          sources: [{ name: "BrightLocal SMB Marketing Report 2026", url: URL.brightlocal }],
+          sources: [
+            {
+              name: "BrightLocal SMB Marketing Report 2026",
+              url: URL.brightlocal,
+            },
+          ],
         },
         {
           id: "choose-30",
           docLine:
             "75% of consumers choose a local business in under 30 minutes; 72% look at three or fewer businesses",
-          investorLine: "75% choose a local business in under 30 minutes, and 72% look at three or fewer.",
+          investorLine:
+            "75% choose a local business in under 30 minutes, and 72% look at three or fewer.",
           tags: ["Business"],
           sources: [{ name: "BrightLocal", url: URL.brightlocal }],
         },

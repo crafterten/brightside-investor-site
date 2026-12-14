@@ -389,11 +389,11 @@ Texts get answered: SMS gets an 11% reply rate within 24 hours, against 1 to 3% 
 <!-- id: service.step8.card -->
 CUSTOMERS WHO DO NOT TRUST YOUR BUSINESS YET
 
-A kept-up Google profile and reviews, plus free audits or mockups for people still deciding.
+A kept-up Google profile and reviews, and free audits or mockups for people still deciding.
 
 **97% of consumers read online reviews.**
 
-41% always read them, up from 29% a year earlier. A complete Google Business Profile makes customers 2.7x more likely to see a business as reputable, and learning resources convert 27.4% of form viewers against 22.16% for all forms.
+41% always read them, up from 29% a year earlier. A complete Google Business Profile makes customers 2.7x more likely to see a business as reputable
 
 *Sources: BUSINESS BrightLocal Local Consumer Review Survey 2026 · BUSINESS BrightLocal · BUSINESS MailerLite*
 
