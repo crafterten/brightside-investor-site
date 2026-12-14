@@ -90,9 +90,6 @@ export function TargetSection() {
             const ind = s.industry !== undefined ? TEST3.industries[s.industry] : null;
             return (
               <li key={k} className={styles.card} data-test3-card={k} data-active={k === v.step ? "true" : "false"}>
-                <p className={styles.count}>
-                  {k + 1} / {TEST3.steps.length}
-                </p>
                 {s.kind === "criteria" && (
                   <>
                     <h3 className={styles.headline}>{TEST3.criteria.headline}</h3>

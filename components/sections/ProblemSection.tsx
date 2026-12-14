@@ -83,9 +83,6 @@ export function ProblemSection() {
               data-test1-card={k}
               data-active={k === v.step ? "true" : "false"}
             >
-              <p className={styles.count}>
-                {k + 1} / {TEST1.steps.length}
-              </p>
               <h3 className={styles.headline}>{s.headline}</h3>
               {s.detail && <p className={styles.detail}>{s.detail}</p>}
               <SourceLine stats={s.stats} />

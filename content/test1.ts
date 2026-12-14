@@ -33,14 +33,14 @@ export type Test1Content = {
 
 export const TEST1: Test1Content = {
   question:
-    "Do small home-service businesses lose leads they already have because they can't answer every call or keep up online?",
+    "Why do small home-service businesses lose leads, and what are they lacking?",
   steps: [
     {
       id: "missed",
       visual: "grid-missed",
       headline: "Home-service businesses miss 48% of their calls.",
       detail:
-        "Across 70 million calls in 10 industries, 44% went unanswered. Only telecom misses more than home services, at 49%.",
+        "Across 70 million calls in 10 industries, 44% went unanswered with only telecom having more missed leads than home services, at 49%.",
       stats: [
         {
           id: "missed-48",
@@ -66,7 +66,7 @@ export const TEST1: Test1Content = {
       visual: "grid-callback",
       headline: "69% of missed business calls get no callback within 48 hours.",
       detail:
-        "That figure covers more than 16 million calls. Callers don't wait: 66% hung up when nobody answered, and 51% stopped after contacting one provider.",
+        "That figure covers more than 16 million calls; 66% of callers hang up when nobody answers, and 51% stop after contacting one provider.",
       stats: [
         {
           id: "callback-69",
@@ -87,9 +87,9 @@ export const TEST1: Test1Content = {
     {
       id: "week",
       visual: "week",
-      headline: "18% of calls go unanswered on weekdays. On weekends, 41% do.",
+      headline: "18% of calls go unanswered on weekdays and 41% on weekends.",
       detail:
-        "Nearly 1 in 8 trades calls (10.7% to 12.1%) arrive after hours or on weekends, in every season, and most contractors stop answering new calls after 5 p.m.",
+        "Nearly 1 in 8 trades calls (10.7% to 12.1%) happen after business hours or on weekends, and most contractors stop answering new calls after 5 p.m.",
       stats: [
         {
           id: "weekend-41",
@@ -120,7 +120,7 @@ export const TEST1: Test1Content = {
       visual: "voicemail",
       headline: "Fewer than 3% of callers leave a voicemail.",
       detail:
-        "A missed call rarely turns into a message to return. This figure is secondhand: Invoca data reported by Callingly.",
+        "A missed call is unlikely to ever turn into a lead.",
       stats: [
         {
           id: "voicemail-3",
@@ -163,7 +163,7 @@ export const TEST1: Test1Content = {
       visual: "lsa",
       headline: "Missed calls now cost money directly.",
       detail:
-        "Since October 1, 2026, Google bills Local Services Ads for business-hours calls nobody answers if the caller waits more than 20 seconds. In the 30 days before September 4, 2026, 65.9% of abandoned calls from these ads rang that long.",
+        "Since October 1, 2026, Google bills Local Services Ads for business-hours calls nobody answers, including ones that go to voicemail, once the caller stays on the line past 20 seconds. In the 30 days before September 4, 2026, 65.9% of abandoned calls from these ads rang that long.",
       stats: [
         {
           id: "lsa-billing",

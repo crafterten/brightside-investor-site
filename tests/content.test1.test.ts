@@ -8,7 +8,7 @@ const doc = readFileSync("content/source.md", "utf8").replace(/\\/g, "");
 describe("test 1 content", () => {
   it("asks the approved question", () => {
     expect(TEST1.question).toBe(
-      "Do small home-service businesses lose leads they already have because they can't answer every call or keep up online?",
+      "Why do small home-service businesses lose leads, and what are they lacking?",
     );
   });
 

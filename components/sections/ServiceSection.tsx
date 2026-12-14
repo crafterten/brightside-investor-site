@@ -109,9 +109,6 @@ export function ServiceSection() {
         <ol className={styles.cards}>
           {TEST2.steps.map((s, k) => (
             <li key={s.id} className={styles.card} data-test2-card={k} data-active={k === v.step ? "true" : "false"}>
-              <p className={styles.count}>
-                {k + 1} / {TEST2.steps.length}
-              </p>
               {s.group !== undefined && <p className={styles.serviceTag}>{TEST2.groups[s.group].label}</p>}
               {s.service && <p className={styles.serviceLine}>{s.service}</p>}
               <h3 className={styles.headline}>{s.headline}</h3>

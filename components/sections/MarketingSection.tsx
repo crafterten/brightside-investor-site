@@ -204,9 +204,6 @@ export function MarketingSection() {
         <ol className={styles.cards}>
           {TEST8.steps.map((s, k) => (
             <li key={k} className={styles.card} data-test8-card={k} data-active={k === v.step ? "true" : "false"}>
-              <p className={styles.count}>
-                {k + 1} / {TEST8.steps.length}
-              </p>
               <h3 className={styles.headline}>{s.headline}</h3>
               {s.detail && <p className={styles.detail}>{s.detail}</p>}
               {s.stats.length > 0 && (

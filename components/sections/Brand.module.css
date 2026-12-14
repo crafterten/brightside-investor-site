@@ -84,9 +84,9 @@
   padding: 0;
   display: grid;
   gap: 0.7rem;
-  font-size: clamp(0.9rem, 1.1vw, 1.02rem);
+  font-size: clamp(1rem, 1.25vw, 1.15rem);
   line-height: 1.45;
-  color: #c9c6bd;
+  color: #e3e1da;
 }
 .meanings li {
   display: flex;

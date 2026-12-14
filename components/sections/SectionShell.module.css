@@ -1,4 +1,6 @@
 .section {
+  position: relative;
+  isolation: isolate;
   min-height: 100vh;
   padding: 18vh 8vw;
   border-top: 1px solid var(--line);

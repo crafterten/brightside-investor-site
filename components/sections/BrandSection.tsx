@@ -104,9 +104,6 @@ export function BrandSection() {
         <ol className={styles.cards}>
           {TEST7.steps.map((s, k) => (
             <li key={k} className={styles.card} data-test7-card={k} data-active={k === v.step ? "true" : "false"}>
-              <p className={styles.count}>
-                {k + 1} / {TEST7.steps.length}
-              </p>
               {s.quote ? (
                 <>
                   <p className={styles.serviceTag}>{s.headline}</p>

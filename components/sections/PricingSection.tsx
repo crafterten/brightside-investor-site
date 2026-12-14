@@ -219,9 +219,6 @@ export function PricingSection() {
         <ol className={styles.cards}>
           {TEST6.steps.map((s, k) => (
             <li key={k} className={styles.card} data-test6-card={k} data-active={k === v.step ? "true" : "false"}>
-              <p className={styles.count}>
-                {k + 1} / {TEST6.steps.length}
-              </p>
               <h3 className={styles.headline}>{s.headline}</h3>
               {s.detail && <p className={styles.detail}>{s.detail}</p>}
               <ul className={s6.facts}>

@@ -9,8 +9,9 @@ import { test, type Page } from "@playwright/test";
 test.skip(!process.env.EXPORT, "export only: npm run export:text");
 test.setTimeout(300_000);
 
-const OUT = "docs/review";
+const OUT = process.env.EXPORT_DIR ?? "docs/review";
 const SHOTS = `${OUT}/shots`;
+// EXPORT_FILE lets a fresh baseline be written next to an edited copy without overwriting it
 
 const PINNED: Record<string, string> = {
   problem: "test1",
@@ -154,5 +155,5 @@ test("export site text", async ({ page }) => {
     md.push(notes(`${id}.design`), "---", "");
   }
 
-  writeFileSync(`${OUT}/site-text.md`, md.join("\n").replace(/\n{3,}/g, "\n\n"));
+  writeFileSync(`${OUT}/${process.env.EXPORT_FILE ?? "site-text.md"}`, md.join("\n").replace(/\n{3,}/g, "\n\n"));
 });
