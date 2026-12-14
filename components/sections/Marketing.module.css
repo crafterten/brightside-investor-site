@@ -1,0 +1,204 @@
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 92%;
+  display: grid;
+  gap: 0.55em;
+  font-size: clamp(0.85rem, 1.4vw, 1.15rem);
+}
+.list li {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  align-items: center;
+  gap: 1em;
+  padding: 0.75em 1em;
+  border-radius: 10px;
+  background: #0f1320;
+  border: 1px solid #232a3d;
+}
+.trade {
+  font-weight: 600;
+}
+.where {
+  color: var(--muted);
+  font-size: 0.85em;
+}
+.desk {
+  color: var(--red);
+  font-size: 0.85em;
+}
+.owner {
+  padding: 0.15em 0.7em;
+  border-radius: 999px;
+  background: rgba(0, 198, 141, 0.16);
+  color: var(--green);
+  font-size: 0.85em;
+}
+.call {
+  width: 88%;
+  padding: 1.4em;
+  border-radius: 16px;
+  background: #0f1320;
+  border: 2px solid #232a3d;
+  font-size: clamp(0.95rem, 1.6vw, 1.35rem);
+}
+.callHead {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  color: var(--muted);
+  font-size: 0.75em;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.dot {
+  width: 0.7em;
+  height: 0.7em;
+  border-radius: 50%;
+  background: var(--green);
+}
+.bubble {
+  margin: 1.2em 0 0;
+  padding: 1em 1.2em;
+  border-radius: 16px 16px 16px 4px;
+  background: var(--blue);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.3em;
+  line-height: 1.2;
+}
+.reply {
+  margin: 0.8em 0 0 2em;
+  color: var(--muted);
+  font-size: 0.85em;
+}
+.funnel {
+  width: 92%;
+  display: grid;
+  gap: 1.2em;
+  font-size: clamp(0.9rem, 1.4vw, 1.15rem);
+}
+.fRow {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  column-gap: 0.8em;
+  padding-top: 2.6em;
+}
+.fBar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 2em;
+  border-radius: 6px;
+  background: #5b6584;
+}
+.fBar[data-i="1"] {
+  background: var(--blue);
+}
+.fBar[data-i="2"] {
+  background: var(--green);
+}
+.fNum {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.6em;
+}
+.fLabel {
+  color: var(--muted);
+}
+.fNote {
+  margin: 0.4em 0 0;
+  color: var(--muted);
+  font-size: 0.8em;
+}
+.week {
+  width: 90%;
+  display: grid;
+  gap: 4px;
+  font-size: clamp(0.7rem, 1.1vw, 0.95rem);
+}
+.day {
+  text-align: center;
+  color: var(--muted);
+  padding-bottom: 0.3em;
+}
+.day[data-best="true"] {
+  color: var(--green);
+  font-weight: 700;
+}
+.hour {
+  color: var(--muted);
+  text-align: right;
+  padding-right: 0.4em;
+  align-self: center;
+}
+.cell {
+  display: block;
+  height: clamp(1.4rem, 3.6vh, 2.4rem);
+  border-radius: 4px;
+  background: var(--green);
+}
+.cell[data-lunch="true"] {
+  background: var(--yellow);
+}
+.seq {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 1.6em;
+  width: 80%;
+  display: grid;
+  gap: 1.6em;
+  border-left: 2px solid #232a3d;
+  font-size: clamp(1rem, 1.7vw, 1.4rem);
+  font-weight: 600;
+}
+.seq li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+}
+.seqDot {
+  position: absolute;
+  left: calc(-1.6em - 8px);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+.seqDot[data-i="0"] {
+  background: var(--green);
+}
+.seqStat {
+  padding: 0.15em 0.7em;
+  border-radius: 999px;
+  background: rgba(255, 212, 0, 0.16);
+  color: var(--yellow);
+  font-size: 0.7em;
+}
+.tree {
+  width: 88%;
+}
+.edge {
+  stroke: var(--blue);
+  stroke-width: 2;
+}
+.node {
+  fill: #0f1320;
+  stroke: var(--green);
+  stroke-width: 2.5;
+}
+.node[data-root="true"] {
+  fill: var(--green);
+}
+.treeLabel {
+  text-anchor: middle;
+  font-size: 7px;
+  fill: var(--muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
