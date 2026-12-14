@@ -18,6 +18,8 @@ describe("checkCopy", () => {
   it("flags banned stats", () => {
     expect(checkCopy("62% of calls go unanswered")).toContain("banned stat: 62%");
     expect(checkCopy("98% of texts are opened")).toContain("banned stat: 98%");
+    // a different 98% stat, with "open" in another sentence, is fine
+    expect(checkCopy("98% of owners are responsible for marketing decisions. We open with results.")).toEqual([]);
   });
   it("requires $126,000 to be labeled directional", () => {
     expect(checkCopy("$126,000 lost per year")).toContain('126k needs "directional"');
