@@ -1,0 +1,256 @@
+.scene {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+.scene[data-on="true"] {
+  opacity: 1;
+}
+.gauge {
+  width: 78%;
+}
+.track {
+  fill: none;
+  stroke: #1a2030;
+  stroke-width: 16;
+}
+.fill {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 16;
+  stroke-linecap: round;
+}
+.gaugeNum {
+  text-anchor: middle;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 38px;
+  fill: var(--fg);
+}
+.gaugeLabel {
+  text-anchor: middle;
+  font-size: 9px;
+  fill: var(--muted);
+}
+.bills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4%;
+  width: 92%;
+}
+.bill {
+  display: grid;
+  gap: 0.4em;
+  padding: 1.4em 0.8em;
+  border-radius: 12px;
+  background: #0f1320;
+  border: 2px solid #232a3d;
+  text-align: center;
+  font-size: clamp(0.8rem, 1.4vw, 1.15rem);
+}
+.bill[data-color="green"] {
+  border-color: var(--green);
+}
+.billName {
+  color: var(--muted);
+  font-size: 0.8em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.billOwed {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.5em;
+  line-height: 1.1;
+}
+.bill[data-color="red"] .billOwed {
+  color: var(--red);
+}
+.bill[data-color="yellow"] .billOwed {
+  color: var(--yellow);
+}
+.bill[data-color="green"] .billOwed {
+  color: var(--green);
+  font-size: 2.4em;
+}
+.billNote {
+  color: var(--muted);
+  font-size: 0.8em;
+}
+.invoice {
+  width: 84%;
+  padding: 1.6em 1.6em 1.2em;
+  border-radius: 12px;
+  background: #f3f1ea;
+  color: #11141c;
+  font-size: clamp(0.85rem, 1.45vw, 1.2rem);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+}
+.invHead {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  padding-bottom: 0.8em;
+  margin-bottom: 0.4em;
+  border-bottom: 2px solid #11141c;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15em;
+}
+.invHead img {
+  width: 1.8em;
+  height: 1.8em;
+}
+.invDate {
+  margin-left: auto;
+  font-family: var(--font-text);
+  font-weight: 500;
+  font-size: 0.75em;
+  color: #555;
+}
+.invRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 0.55em 0.4em;
+  border-bottom: 1px dashed #c9c6bd;
+  border-radius: 6px;
+  transition: background 0.3s ease;
+}
+.invRow b {
+  font-family: var(--font-display);
+}
+.invRow[data-hot="true"] {
+  background: rgba(0, 85, 218, 0.14);
+}
+.invRow[data-hot="true"] b {
+  color: var(--blue);
+}
+.attach {
+  display: flex;
+  gap: 0.6em;
+  margin-top: 0.9em;
+}
+.attach span {
+  padding: 0.3em 0.8em;
+  border-radius: 999px;
+  background: #11141c;
+  color: #f3f1ea;
+  font-size: 0.8em;
+}
+.attach span::before {
+  content: "📎 ";
+}
+.log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 90%;
+  display: grid;
+  gap: 0.6em;
+  font-size: clamp(0.82rem, 1.35vw, 1.1rem);
+}
+.log li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1em;
+  padding: 0.75em 1em;
+  border-radius: 10px;
+  background: #0f1320;
+  border: 1px solid #232a3d;
+}
+.log b {
+  flex: none;
+  padding: 0.2em 0.7em;
+  border-radius: 999px;
+  font-size: 0.85em;
+  background: #1a2030;
+  color: var(--muted);
+}
+.log li[data-lead="true"] b {
+  background: rgba(0, 198, 141, 0.16);
+  color: var(--green);
+}
+.log li[data-recovered] {
+  border-color: var(--yellow);
+}
+.log li[data-recovered] b {
+  background: rgba(255, 212, 0, 0.16);
+  color: var(--yellow);
+}
+.chart {
+  width: 100%;
+  overflow: visible;
+}
+.grid {
+  stroke: #1a2030;
+}
+.tick {
+  text-anchor: middle;
+  font-size: 10px;
+  fill: var(--muted);
+}
+.rowName {
+  text-anchor: end;
+  font-size: 11px;
+  fill: var(--fg);
+}
+.ours {
+  fill: var(--green);
+}
+.market {
+  fill: #5b6584;
+}
+.lsa {
+  fill: var(--blue);
+  stroke: #07090f;
+  stroke-width: 1.5;
+}
+.cost {
+  stroke: var(--red);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+.costLabel {
+  font-size: 10px;
+  fill: var(--red);
+  font-weight: 600;
+}
+.legend text {
+  font-size: 9px;
+  fill: var(--muted);
+}
+.facts {
+  margin: 1rem 0 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.5rem;
+  font-size: clamp(0.92rem, 1.1vw, 1.05rem);
+  line-height: 1.45;
+  color: #c9c6bd;
+}
+.facts:empty {
+  display: none;
+}
+@media (max-width: 760px) {
+  .facts {
+    font-size: 0.84rem;
+    gap: 0.3rem;
+    margin-top: 0.5rem;
+  }
+}
+.median {
+  fill: #c9cfe0;
+  stroke: #07090f;
+  stroke-width: 1.5;
+}
+.none {
+  font-size: 9px;
+  font-style: italic;
+  fill: var(--muted);
+}
