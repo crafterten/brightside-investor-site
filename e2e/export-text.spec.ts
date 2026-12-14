@@ -6,7 +6,8 @@ import { test, type Page } from "@playwright/test";
  * Writes docs/review/site-text.md: every piece of visible text, in page order, step by step,
  * with a screenshot per step and a design-notes slot under each.
  */
-test.skip(!process.env.EXPORT, "export only: EXPORT=1");
+// runs only when asked for by name (npm run export:text) or with EXPORT=1, never in the normal e2e run
+test.skip(!process.env.EXPORT && !process.argv.some((a) => a.includes("export-text")), "export only");
 test.setTimeout(300_000);
 
 const OUT = "docs/review";
