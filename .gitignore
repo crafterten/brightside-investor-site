@@ -48,3 +48,5 @@ playwright-report/
 
 # review screenshots for site-text.md (regenerate with EXPORT=1)
 docs/review/shots/
+
+.vercel
