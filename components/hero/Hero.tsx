@@ -7,8 +7,10 @@ import {
   crossfadeAlpha,
   frame,
   handoffAlpha,
+  pickLoadedFrame,
   ringRadius,
   spinFrame,
+  spinScale,
   HERO_DURATION_MS,
   PHASES,
 } from "@/lib/hero/sim";
@@ -131,10 +133,18 @@ export function Hero() {
       });
       // spinning atom: starts the size of the closed ring, ends as the static logo
       const swap = crossfadeAlpha(t);
-      const img = spin[spinFrame(t, SPIN_FRAMES)];
-      if (handoff > 0 && swap < 1 && img.complete && img.naturalWidth > 0) {
+      if (handoff > 0 && swap < 1) {
         ctx.globalAlpha = handoff;
-        ctx.drawImage(img, 0, 0, size, size);
+        const ready = spin.map((im) => im.complete && im.naturalWidth > 0);
+        const k = pickLoadedFrame(spinFrame(t, SPIN_FRAMES), ready);
+        const logo = logoRef.current;
+        if (k >= 0) {
+          ctx.drawImage(spin[k], 0, 0, size, size);
+        } else if (logo && logo.complete && logo.naturalWidth > 0) {
+          // frames not here yet (slow connection): grow the static logo on the same curve, without the spin
+          const s = spinScale(t) * size;
+          ctx.drawImage(logo, (size - s) / 2, (size - s) / 2, s, s);
+        }
       }
       ctx.globalAlpha = 1;
 
@@ -149,6 +159,7 @@ export function Hero() {
     const tick = () => {
       const now = performance.now();
       tRef.current = advanceClock(tRef.current, now - last);
+      (window as unknown as { __heroT?: number }).__heroT = tRef.current; // read by the slow-network e2e
       last = now;
       draw(tRef.current);
       if (tRef.current >= HERO_DURATION_MS) {

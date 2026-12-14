@@ -6,6 +6,8 @@ import {
   handoffAlpha,
   ringRadius,
   spinFrame,
+  spinScale,
+  pickLoadedFrame,
   HERO_DURATION_MS,
 } from "@/lib/hero/sim";
 
@@ -86,5 +88,22 @@ describe("advanceClock", () => {
     expect(advanceClock(0, 6000)).toBe(MAX_FRAME_MS);
     expect(advanceClock(0, 16)).toBe(16);
     expect(advanceClock(HERO_DURATION_MS - 5, 16)).toBe(HERO_DURATION_MS);
+  });
+});
+
+describe("slow-network fallback", () => {
+  it("uses the nearest earlier frame that has loaded", () => {
+    const loaded = [true, true, false, true, false, false];
+    expect(pickLoadedFrame(5, loaded)).toBe(3);
+    expect(pickLoadedFrame(2, loaded)).toBe(1);
+  });
+  it("returns -1 when no frame up to the target has loaded", () => {
+    expect(pickLoadedFrame(3, [false, false, false, false])).toBe(-1);
+  });
+  it("grows the static logo from the closed ring's size to full, like the render", () => {
+    expect(spinScale(4000)).toBeCloseTo(0.323, 3);
+    expect(spinScale(5600)).toBe(1);
+    expect(spinScale(4800)).toBeGreaterThan(0.323);
+    expect(spinScale(4800)).toBeLessThan(1);
   });
 });

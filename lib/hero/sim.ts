@@ -91,6 +91,21 @@ export function spinFrame(tMs: number, count: number): number {
   return Math.round(progress(tMs, PHASES.spin) * (count - 1));
 }
 
+/** Atom size at the first spin frame, relative to full: outer ring = closed green ring (0.12 / 0.372). */
+export const SPIN_START_SCALE = 0.323;
+
+/** Atom size at time t, matching the ease-out cubic used for the Blender render. */
+export function spinScale(tMs: number): number {
+  const p = progress(tMs, PHASES.spin);
+  return SPIN_START_SCALE + (1 - SPIN_START_SCALE) * (1 - (1 - p) ** 3);
+}
+
+/** On a slow connection: the nearest frame at or before `target` that has loaded, or -1 if none has. */
+export function pickLoadedFrame(target: number, loaded: boolean[]): number {
+  for (let i = Math.min(target, loaded.length - 1); i >= 0; i--) if (loaded[i]) return i;
+  return -1;
+}
+
 /** Opacity of the real logo PNG over the canvas. */
 export function crossfadeAlpha(tMs: number): number {
   return progress(tMs, PHASES.crossfade);
