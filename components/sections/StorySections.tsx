@@ -4,6 +4,7 @@ import { ProblemSection } from "./ProblemSection";
 import { ServiceSection } from "./ServiceSection";
 import { TargetSection } from "./TargetSection";
 import { PreferencesSection } from "./PreferencesSection";
+import { MvpSection } from "./MvpSection";
 import { SectionShell } from "./SectionShell";
 import styles from "./SectionShell.module.css";
 
@@ -16,6 +17,7 @@ export function StorySections() {
         if (s.id === "service") return <ServiceSection key={s.id} />;
         if (s.id === "target-customer") return <TargetSection key={s.id} />;
         if (s.id === "customer-preferences") return <PreferencesSection key={s.id} />;
+        if (s.id === "mvp") return <MvpSection key={s.id} />;
         return (
           <SectionShell key={s.id} id={s.id} title={s.title} number={s.number}>
             <p className={styles.placeholder}>Coming next.</p>

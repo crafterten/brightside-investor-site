@@ -1,0 +1,149 @@
+.section {
+  min-height: auto;
+}
+.question {
+  font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+  color: #d6d3ca;
+  margin: 1.2rem 0 0;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 5vw;
+  align-items: center;
+  margin-top: 8vh;
+}
+.browser {
+  margin: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid #232a3d;
+  background: #0f1320;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+  transition: transform 0.9s ease, opacity 0.9s ease;
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.7rem 0.9rem;
+  background: #161c2c;
+}
+.bar i {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: #2c3550;
+}
+.address {
+  margin-left: 0.8rem;
+  flex: 1;
+  padding: 0.3rem 0.8rem;
+  border-radius: 6px;
+  background: #0b0f1a;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.page {
+  display: grid;
+  justify-items: center;
+  gap: 1.6rem;
+  padding: clamp(2rem, 6vw, 4.5rem) 1.5rem;
+}
+.logo {
+  width: clamp(72px, 9vw, 120px);
+  height: auto;
+}
+.tabs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+}
+.tabs li {
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 1px solid #2c3550;
+  color: var(--fg);
+  font-size: 0.9rem;
+}
+.visit {
+  padding: 0.75rem 1.4rem;
+  border-radius: 8px;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+.visit[aria-disabled="true"] {
+  background: transparent;
+  border: 1px dashed var(--muted);
+  color: var(--muted);
+}
+.lead {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.2vw, 1.9rem);
+  line-height: 1.25;
+  margin: 0;
+}
+.path {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0 0 0 1.4rem;
+  border-left: 2px solid var(--blue);
+  display: grid;
+  gap: 1.2rem;
+}
+.path li {
+  position: relative;
+  display: grid;
+  gap: 0.15rem;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.path li::before {
+  content: "";
+  position: absolute;
+  left: calc(-1.4rem - 7px);
+  top: 0.35rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--green);
+}
+.path li:last-child .label {
+  color: var(--green);
+}
+.note {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.label {
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  font-weight: 600;
+}
+.plan {
+  margin: 2rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+/* hidden until in view, only when JS has marked the section */
+.section[data-inview="false"] .browser {
+  opacity: 0;
+  transform: translateY(30px);
+}
+.section[data-inview="false"] .path li {
+  opacity: 0;
+  transform: translateX(-12px);
+}
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: 1fr;
+    margin-top: 4vh;
+  }
+}
