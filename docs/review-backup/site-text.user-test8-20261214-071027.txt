@@ -1,0 +1,178 @@
+---
+
+## Marketing campaign
+
+<!-- id: marketing-campaign.header -->
+- Test 8
+- Marketing campaign
+- Can we reach the owners who need this?
+
+### Step 1 of 6
+
+![marketing-campaign step 1](shots/marketing-campaign-step1.png)
+
+**Visual**
+
+<!-- id: marketing-campaign.step1.visual -->
+- Who we call | HVAC | Georgia | Front desk | Owner | Plumbing | Georgia | Front desk | Owner | Roofing | Georgia | Front desk | Owner | Pest control | Georgia | Front desk | Owner | Restoration | Georgia | Front desk | Owner | Electrical | Georgia | Front desk | Owner
+
+**Card**
+
+<!-- id: marketing-campaign.step1.card -->
+**We call the owner directly.**
+
+Our list is Georgia contractors in the six trades from Test 3. Owners make marketing decisions alone, so the call goes straight to them.
+
+<!-- id: marketing-campaign.step1.design -->
+**Design notes:**
+
+> 
+
+### Step 2 of 6
+
+![marketing-campaign step 2](shots/marketing-campaign-step2.png)
+
+**Visual**
+
+<!-- id: marketing-campaign.step2.visual -->
+- The opening line | Call with the owner | Google now bills you for some of the calls you miss. | Calls nobody answers, during business hours, after 20 seconds.
+
+**Card**
+
+<!-- id: marketing-campaign.step2.card -->
+**We start our sales pitch with a cost they already pay.**
+
+The first thing an owner hears is that Google now charges for some of the calls they miss.
+
+- Since Oct 1, 2026, Google bills its local ads for business-hours calls nobody answers if the caller waits more than 20 seconds.
+
+*Sources: BUSINESS Google LSA help · BUSINESS Search Engine Land*
+
+<!-- id: marketing-campaign.step2.design -->
+**Design notes:**
+
+> 
+
+### Step 3 of 6
+
+![marketing-campaign step 3](shots/marketing-campaign-step3.png)
+
+**Visual**
+
+<!-- id: marketing-campaign.step3.visual -->
+- 1,000 dials, rough math | 1,000 | Dials | 133 | Owners reached | 3 or 4 | Meetings | Verified list: 13.3% answer, 2.7% of conversations book a meeting
+
+**Card**
+
+<!-- id: marketing-campaign.step3.card -->
+**A clean list matters more than more dials.**
+
+Rough math from the benchmarks: 1,000 dials to a verified list reach about 133 owners and book about 3 or 4 meetings.
+
+- Only 3 to 10% of dials reach a live person on an unverified list.
+
+- With verified contact data the answer rate was 13.3%, close to the 14.4% for warm leads.
+
+- 2.7% of conversations turned into a meeting in 2026, up from 2.3%.
+
+- It takes 3 call attempts on average to connect with someone.
+
+*Sources: BUSINESS ZoomInfo · BUSINESS Cognism State of Outbound 2026 · BUSINESS Cognism · BUSINESS Carly on method · BUSINESS Cognism*
+
+<!-- id: marketing-campaign.step3.design -->
+**Design notes:**
+
+> 
+
+### Step 4 of 6
+
+![marketing-campaign step 4](shots/marketing-campaign-step4.png)
+
+**Visual**
+
+<!-- id: marketing-campaign.step4.visual -->
+- When we call | Mon | Tue | Wed | Thu | Fri | 8 | a | 9 | a | 10 | a | 11 | a | 12 | p | 1 | p | 2 | p | 3 | p | 4 | p
+
+**Card**
+
+<!-- id: marketing-campaign.step4.card -->
+**We call when owners traditionally pick up.**
+
+- Tuesday and Wednesday produced 44% of all meetings booked across more than 1.4 million calls.
+
+- The best hour is 10 to 11 a.m., then 2 to 3 p.m.
+
+- Contractors and field workers may answer more often around lunch.
+
+*Sources: BUSINESS ZoomInfo · BUSINESS Cognism · OTHER Salesfully*
+
+<!-- id: marketing-campaign.step4.design -->
+**Design notes:**
+
+> 
+
+### Step 5 of 6
+
+![marketing-campaign step 5](shots/marketing-campaign-step5.png)
+
+**Visual**
+
+<!-- id: marketing-campaign.step5.visual -->
+- After every call | Call the owner | Text | Email | Follow-up email | 42% of replies
+
+**Card**
+
+<!-- id: marketing-campaign.step5.card -->
+**Every call gets a text and an email after it for retetion.**
+
+- Cold email averages a 3.43% reply rate, and the best campaigns pass 10%.
+
+- The typical sender across 850 million emails got only 0.74%.
+
+- Follow-ups bring in 42% of all replies.
+
+*Sources: BUSINESS Instantly 2026 benchmark · BUSINESS Smartlead State of Cold Email 2026 · BUSINESS SmartReach*
+
+<!-- id: marketing-campaign.step5.design -->
+**Design notes:**
+
+> 
+
+### Step 6 of 6
+
+![marketing-campaign step 6](shots/marketing-campaign-step6.png)
+
+**Visual**
+
+<!-- id: marketing-campaign.step6.visual -->
+- Each client brings the next | Signed client
+
+**Card**
+
+<!-- id: marketing-campaign.step6.card -->
+**Every signed client is asked for referrals.**
+
+- 83% of small-business owners say referrals are where most of their own customers come from, up from 65% a year earlier.
+
+- Word of mouth is also the most common way clients find a new agency.
+
+*Sources: BUSINESS LocaliQ, via PPC Land · BUSINESS Valpak*
+
+<!-- id: marketing-campaign.step6.design -->
+**Design notes:**
+
+> 
+
+### Result
+
+<!-- id: marketing-campaign.result -->
+- Result
+- Partly supported.
+- Most cold-calling and cold-email benchmarks come from B2B software sales, not calls to local contractors. Treat them as rough guides.
+
+<!-- id: marketing-campaign.design -->
+**Design notes:**
+
+> 
+
+---

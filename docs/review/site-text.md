@@ -1286,7 +1286,7 @@ Each figure on the rings is a customer on the way to the business.
 **Card**
 
 <!-- id: marketing-campaign.step1.card -->
-**We call the owner, not the front desk.**
+**We call the owner directly.**
 
 Our list is Georgia contractors in the six trades from Test 3. Owners make marketing decisions alone, so the call goes straight to them.
 
@@ -1307,7 +1307,7 @@ Our list is Georgia contractors in the six trades from Test 3. Owners make marke
 **Card**
 
 <!-- id: marketing-campaign.step2.card -->
-**We open with a cost they already pay.**
+**We start our sales pitch with a cost they already pay.**
 
 The first thing an owner hears is that Google now charges for some of the calls they miss.
 
@@ -1363,7 +1363,7 @@ Rough math from the benchmarks: 1,000 dials to a verified list reach about 133 o
 **Card**
 
 <!-- id: marketing-campaign.step4.card -->
-**We call when owners pick up.**
+**We call when owners traditionally pick up.**
 
 - Tuesday and Wednesday produced 44% of all meetings booked across more than 1.4 million calls.
 
@@ -1390,7 +1390,7 @@ Rough math from the benchmarks: 1,000 dials to a verified list reach about 133 o
 **Card**
 
 <!-- id: marketing-campaign.step5.card -->
-**Every call gets a text and an email after it.**
+**Every call gets a text and an email after it for retention.**
 
 - Cold email averages a 3.43% reply rate, and the best campaigns pass 10%.
 

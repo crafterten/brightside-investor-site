@@ -16,13 +16,13 @@ export const TEST8 = {
   sequence: ["Call the owner", "Text", "Email", "Follow-up email"],
   steps: [
     {
-      headline: "We call the owner, not the front desk.",
+      headline: "We call the owner directly.",
       detail:
         "Our list is Georgia contractors in the six trades from Test 3. Owners make marketing decisions alone, so the call goes straight to them.",
       stats: [] as Stat[],
     },
     {
-      headline: "We open with a cost they already pay.",
+      headline: "We start our sales pitch with a cost they already pay.",
       detail: "The first thing an owner hears is that Google now charges for some of the calls they miss.",
       stats: [
         stat(
@@ -75,7 +75,7 @@ export const TEST8 = {
       ],
     },
     {
-      headline: "We call when owners pick up.",
+      headline: "We call when owners traditionally pick up.",
       stats: [
         stat(
           "days",
@@ -101,7 +101,7 @@ export const TEST8 = {
       ],
     },
     {
-      headline: "Every call gets a text and an email after it.",
+      headline: "Every call gets a text and an email after it for retention.",
       stats: [
         stat(
           "email",
