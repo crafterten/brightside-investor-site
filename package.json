@@ -10,7 +10,8 @@
     "test": "vitest run",
     "e2e": "playwright test",
     "assets": "node scripts/build-logo-assets.mjs",
-    "sources": "node scripts/extract-sources.mjs"
+    "sources": "node scripts/extract-sources.mjs",
+    "export:text": "playwright test export-text"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
