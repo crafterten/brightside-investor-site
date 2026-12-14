@@ -13,7 +13,6 @@ const IDS = [
   "pricing",
   "brand-identity",
   "marketing-campaign",
-  "closing",
 ];
 
 describe("section outline", () => {

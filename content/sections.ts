@@ -1,4 +1,4 @@
-export type SectionKind = "intro" | "test" | "closing";
+export type SectionKind = "intro" | "test";
 
 export type SectionMeta = {
   id: string;
@@ -17,5 +17,4 @@ export const SECTIONS: SectionMeta[] = [
   { id: "pricing", kind: "test", number: 6, title: "Pricing" },
   { id: "brand-identity", kind: "test", number: 7, title: "Brand identity" },
   { id: "marketing-campaign", kind: "test", number: 8, title: "Marketing campaign" },
-  { id: "closing", kind: "closing", title: "What launch data will prove" },
 ];
