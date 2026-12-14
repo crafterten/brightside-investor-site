@@ -59,8 +59,8 @@ export function ProblemSection() {
             </svg>
             {v.bars.length > 0 && (
               <div className={styles.bars}>
-                {v.bars.map((b) => (
-                  <div key={`${b.label}-${b.value}-${b.color}`} className={styles.bar}>
+                {v.bars.map((b, i) => (
+                  <div key={i} className={styles.bar} data-bar>
                     <div className={styles.barHead}>
                       <span>{b.label}</span>
                       <strong>{b.value.toFixed(b.value % 1 ? 1 : 0)}%</strong>

@@ -48,3 +48,14 @@ test.describe("without javascript", () => {
     }
   });
 });
+
+test("online bars never duplicate while they animate", async ({ page }) => {
+  await page.goto("/#problem");
+  await expect(page.locator("[data-test1-pin]")).toBeVisible();
+  // scroll into step 5 slowly, through the frames where both "Keep it up" bars are 0
+  for (const k of [3.95, 4.02, 4.1, 4.3, 4.6, 4.9]) {
+    await scrollToStep(page, k - 0.5);
+    await page.waitForTimeout(120);
+  }
+  await expect(page.locator("[data-test1-visual] [data-bar]")).toHaveCount(4);
+});
