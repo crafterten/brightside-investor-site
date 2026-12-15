@@ -22,7 +22,8 @@ const stat = (
 
 export type Test4Step = { headline: string; detail?: string; stats: Stat[] };
 
-export const TEST4 = {
+/** The full research, one card per finding. The site shows the shortened TEST4 below. */
+const FULL = {
   question: "What do our customers want to hear?",
   /** the card: a typical agency pitch, rewritten one line per step (order matches lib/test4/pitch LINE_EDIT_STEP) */
   lines: [
@@ -153,4 +154,23 @@ export const TEST4 = {
     verdict: "Supported.",
     note: "The research is clear on why owners leave agencies. Whether this pitch wins them over is something our first sales calls will show.",
   },
+};
+
+/** Four cards: agencies let owners down, transparency, the owner decides, people over AI. */
+const S = FULL.steps;
+export const TEST4 = {
+  ...FULL,
+  steps: [
+    {
+      headline: "Most of these owners have paid an agency, and many leave within a year.",
+      detail: "They leave when they can't see results.",
+      stats: [S[0].stats[0], ...S[1].stats, S[2].stats[0]],
+    },
+    S[3],
+    S[4],
+    {
+      ...S[5],
+      detail: `${S[5].detail} So our pitch leads with leads: results the owner can count, every lead behind every charge, and a clear price.`,
+    },
+  ] satisfies Test4Step[],
 };

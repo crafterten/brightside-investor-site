@@ -36,3 +36,76 @@
     opacity: 0.85;
   }
 }
+
+.section {
+  min-height: auto;
+}
+/* market research plan table */
+.plan {
+  width: 100%;
+  margin-top: 2.5rem;
+  border-collapse: collapse;
+  font-size: clamp(0.92rem, 1.1vw, 1.02rem);
+  line-height: 1.45;
+  background: rgba(0, 0, 0, 0.72);
+}
+.plan thead th {
+  text-align: left;
+  font-family: var(--font-text);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--green);
+  padding: 0 1rem 0.8rem;
+  border-bottom: 1px solid rgba(243, 241, 234, 0.2);
+}
+.plan tbody th,
+.plan td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid var(--line);
+}
+.plan tbody th {
+  font-family: var(--font-display);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.plan tbody th span {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-right: 0.4rem;
+  border-radius: 50%;
+  background: rgba(0, 85, 218, 0.3);
+  color: #8fb4ff;
+  font-size: 0.78rem;
+}
+.plan td {
+  color: #c9c6bd;
+}
+.plan td:last-child {
+  color: var(--fg);
+}
+@media (max-width: 760px) {
+  .plan thead {
+    display: none;
+  }
+  .plan,
+  .plan tbody,
+  .plan tr,
+  .plan th,
+  .plan td {
+    display: block;
+  }
+  .plan tr {
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .plan tbody th,
+  .plan td {
+    border: 0;
+    padding: 0.2rem 0;
+  }
+}

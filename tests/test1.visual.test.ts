@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { problemVisual } from "@/lib/test1/visual";
+import { fullVisual as problemVisual } from "@/lib/test1/visual";
 
 const count = (p: number, s: string) => problemVisual(p).cells.filter((c) => c === s).length;
 

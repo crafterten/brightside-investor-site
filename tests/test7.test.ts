@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { TEST7 } from "@/content/test7";
-import { brandVisual, TEST7_STEPS } from "@/lib/test7/visual";
+import { brandVisual as shortVisual, fullVisual as brandVisual, OLD_STEPS as TEST7_STEPS, TEST7_STEPS as CARDS } from "@/lib/test7/visual";
 
 describe("test 7 brand identity", () => {
   it("uses the owner's value proposition word for word", () => {
@@ -20,7 +20,7 @@ describe("test 7 brand identity", () => {
       expect(s).not.toHaveProperty("means");
     }
   });
-  it("has one card per step", () => expect(TEST7.steps).toHaveLength(TEST7_STEPS));
+  it("has one card per step", () => expect(TEST7.steps).toHaveLength(CARDS));
   it("spotlights the nucleus in step 1 only", () => {
     expect(brandVisual(0.5).spotlight).toBe(0);
     expect(brandVisual(2).spotlight).toBe(1);
@@ -33,8 +33,12 @@ describe("test 7 brand identity", () => {
   });
   it("ends on the people as leads, with the swatches under the logo", () => {
     expect(TEST7_STEPS).toBe(4);
-    expect(TEST7.steps[3].headline).toBe("The people are the leads.");
-    expect(TEST7.steps[3].swatches).toBe(true);
+    expect(TEST7.steps[2].headline).toBe("The people are the leads.");
+    expect(TEST7.steps[2].swatches).toBe(true);
+    expect(TEST7.steps[2].sheet).toBe(true);
+    expect(TEST7.sheet.slogan).toBe("We catch the leads you drop.");
+    expect(shortVisual(3).swatches).toBe(1);
+    expect(shortVisual(3).step).toBe(2);
     expect(brandVisual(3).swatches).toBe(0);
     expect(brandVisual(4).swatches).toBe(1);
     expect(brandVisual(4).figures).toBe(1);

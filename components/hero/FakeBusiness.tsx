@@ -1,4 +1,4 @@
-/** Generic Georgia trade storefront. The sign names a trade, not a company. */
+/** Generic local trade storefront. The sign names a trade, not a company. */
 export function FakeBusiness() {
   return (
     <svg viewBox="0 0 120 100" role="img" aria-label="A small heating and air business">
@@ -12,7 +12,7 @@ export function FakeBusiness() {
       <rect x="66" y="48" width="34" height="46" rx="2" fill="#1b2742" />
       <circle cx="94" cy="72" r="1.6" fill="#ffd400" />
       <text x="37" y="86" textAnchor="middle" fontSize="6" fill="#8b90a0" fontFamily="var(--font-text), sans-serif">
-        Georgia
+        Est. 1998
       </text>
     </svg>
   );

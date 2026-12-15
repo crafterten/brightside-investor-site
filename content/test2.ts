@@ -9,6 +9,8 @@ export type ServiceStep = {
   headline: string;
   detail?: string;
   service?: string;
+  /** the merged services card: each customer group, the service for it, and its lead stat */
+  picks?: { group: number; stat: Stat }[];
   stats: Stat[];
 };
 
@@ -21,7 +23,8 @@ export type Test2Content = {
 
 const BL_SEO = "https://www.brightlocal.com/insights/local-seo-statistics/";
 
-export const TEST2: Test2Content = {
+/** The full research, one card per customer group. The site shows the shortened TEST2 below. */
+const FULL: Test2Content = {
   question: "Does improving digital presence and accessibility to customers increase leads?",
   groups: [
     { label: "Customers asking AI", short: ["Asking", "AI"], service: "Website built for search and AI" },
@@ -269,4 +272,19 @@ export const TEST2: Test2Content = {
     verdict: "Partly supported.",
     note: "The research on answering fast is strong, and some of it is academic. The rest shows how customers search, book, and how they find who to trust. It doesn't yet show a business getting more leads after adding these services. Our first clients will give us that number.",
   },
+};
+
+/** Four cards: the groups, Brightside plugs in, every service on one card, answering fast. */
+const [groups, dock, ropes, ...rest] = FULL.steps;
+const perGroup = rest.slice(0, 5);
+const picks = perGroup.map((s) => ({ group: s.group!, stat: s.stats[0] }));
+
+export const TEST2: Test2Content = {
+  ...FULL,
+  steps: [
+    groups,
+    dock,
+    { ...ropes, headline: "One service for each way customers reach a business.", picks, stats: picks.map((p) => p.stat) },
+    rest[5],
+  ],
 };

@@ -42,7 +42,8 @@ export type PriceRow = {
 
 export type Test6Step = { headline: string; detail?: string; stats: Stat[] };
 
-export const TEST6 = {
+/** The full research, one card per point. The site shows the shortened TEST6 below. */
+const FULL = {
   question: "Will owners pay for leads this way?",
   offer:
     "You pay $0 in setup fees, $0 in monthly retainers, and $0 upfront. We keep a card on file and bill you every Friday only for the exact number of qualified leads we delivered that week, up to a monthly cap you control.",
@@ -227,4 +228,28 @@ export const TEST6 = {
     verdict: "Partly supported.",
     note: "We found no study showing pay-per-lead beats retainers for agency profit, and none comparing weekly with monthly billing. Those parts of the offer rest on reasoning, not data.",
   },
+};
+
+/** Five cards: nothing upfront, the offer, what counts as a lead, prices vs. lead sellers, disputes. */
+const S = FULL.steps;
+export const TEST6 = {
+  ...FULL,
+  steps: [
+    {
+      headline: "Small businesses are short on cash, so a bad month costs the client nothing.",
+      detail: "The offer asks for nothing upfront, and we carry the risk of a slow week, not the owner.",
+      stats: [S[0].stats[0], ...S[1].stats],
+    },
+    { ...S[2], stats: [...S[2].stats, ...S[3].stats] },
+    {
+      headline: "Only real customers count as leads, and recovered missed calls cost half.",
+      stats: [...S[4].stats, ...S[5].stats],
+    },
+    {
+      headline: "Our prices sit at or below other lead sellers, and one lead covers our cost.",
+      detail: S[6].detail,
+      stats: [...S[6].stats, ...S[7].stats],
+    },
+    S[8],
+  ] satisfies Test6Step[],
 };

@@ -1,0 +1,61 @@
+.section {
+  min-height: auto;
+}
+.label {
+  margin: 0 0 0.7rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem 5vw;
+  margin-top: 3.5rem;
+}
+.statement {
+  margin: 0;
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  line-height: 1.6;
+  color: #d6d3ca;
+}
+.prop {
+  margin-top: 4rem;
+  padding: 2rem 2.2rem;
+  border-radius: 16px;
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--blue);
+}
+.quote {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.2vw, 1.8rem);
+  line-height: 1.3;
+  color: var(--fg);
+}
+.parts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin: 2rem 0 0;
+}
+.parts dt {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6f9bff;
+  margin-bottom: 0.4rem;
+}
+.parts dd {
+  margin: 0;
+  color: #c9c6bd;
+  line-height: 1.5;
+}
+@media (max-width: 900px) {
+  .pair,
+  .parts {
+    grid-template-columns: 1fr;
+  }
+}

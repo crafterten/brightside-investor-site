@@ -7,7 +7,12 @@ export type ProblemVisualState = {
   caption: string;
 };
 
-export const STEP_COUNT = 6;
+import { regroup } from "@/lib/regroup";
+
+/** Original steps kept, one per card: missed calls, no callback, Google billing. */
+export const GROUPS = [[0], [1], [5]] as const;
+export const STEP_COUNT = GROUPS.length;
+export const OLD_STEPS = 6;
 const CELLS = 100;
 
 // Fixed scatter order so red cells appear spread across the grid, not row by row.
@@ -41,7 +46,13 @@ function grid(fill: (rank: number) => CellState): CellState[] {
  * Step k (0-based) plays over p in (k, k+1].
  */
 export function problemVisual(progress: number): ProblemVisualState {
-  const p = Math.min(STEP_COUNT, Math.max(0, progress));
+  const { step, old } = regroup(progress, GROUPS);
+  return { ...fullVisual(old), step };
+}
+
+/** The original full-length timeline, kept for its tests. */
+export function fullVisual(progress: number): ProblemVisualState {
+  const p = Math.min(OLD_STEPS, Math.max(0, progress));
   const step = p === 0 ? 0 : Math.ceil(p) - 1;
   const e = ease(p - step);
 

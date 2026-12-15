@@ -1,4 +1,9 @@
-export const TEST7_STEPS = 4;
+import { regroup } from "@/lib/regroup";
+
+/** Cards: nucleus, orbits, brand sheet. The value proposition moved to its own section. */
+export const GROUPS = [[1], [2], [3]] as const;
+export const TEST7_STEPS = GROUPS.length;
+export const OLD_STEPS = 4;
 
 /** Logo geometry as fractions of the square logo image, measured from the render. */
 export const LOGO_GEOM = {
@@ -34,7 +39,13 @@ const ease = (local: number) => smooth(clamp01(local / 0.6));
 
 /** Pure: the Test 7 scene at scroll progress p in [0, 4]. */
 export function brandVisual(progress: number): BrandVisual {
-  const p = Math.min(TEST7_STEPS, Math.max(0, progress));
+  const { step, old } = regroup(progress, GROUPS);
+  return { ...fullVisual(old), step };
+}
+
+/** The original full-length timeline, kept for its tests. */
+export function fullVisual(progress: number): BrandVisual {
+  const p = Math.min(OLD_STEPS, Math.max(0, progress));
   const step = p === 0 ? 0 : Math.ceil(p) - 1;
   const e = p === 0 ? 0 : ease(p - step);
   // rings trace in one after another during step 2 and stay labelled after

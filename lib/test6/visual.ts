@@ -1,4 +1,9 @@
-export const TEST6_STEPS = 9;
+import { regroup } from "@/lib/regroup";
+
+/** Cards: nothing upfront, the offer, what counts as a lead, prices vs. lead sellers, disputes. */
+export const GROUPS = [[0, 1], [2, 3], [4, 5], [6, 7], [8]] as const;
+export const TEST6_STEPS = GROUPS.length;
+export const OLD_STEPS = 9;
 
 export type Scene = "gauge" | "compare" | "invoice" | "log" | "chart";
 const SCENES: Scene[] = ["gauge", "compare", "invoice", "invoice", "log", "log", "chart", "chart", "invoice"];
@@ -32,7 +37,13 @@ const ease = (local: number) => smooth(clamp01(local / 0.6));
 
 /** Pure: the Test 6 scene at scroll progress p in [0, 9]. Integer p = k shows step k-1 finished. */
 export function pricingVisual(progress: number): PricingVisual {
-  const p = Math.min(TEST6_STEPS, Math.max(0, progress));
+  const { step, old } = regroup(progress, GROUPS);
+  return { ...fullVisual(old), step };
+}
+
+/** The original full-length timeline, kept for its tests. */
+export function fullVisual(progress: number): PricingVisual {
+  const p = Math.min(OLD_STEPS, Math.max(0, progress));
   const step = p === 0 ? 0 : Math.ceil(p) - 1;
   const e = p === 0 ? 0 : ease(p - step);
   const at = (s: number) => (step > s ? 1 : step === s ? e : 0);

@@ -44,11 +44,29 @@ export function MarketingSection() {
   return (
     <section id="marketing-campaign" className={styles.section} aria-labelledby="marketing-title">
       <header className={styles.head}>
-        <p className={shell.eyebrow}>Test 8</p>
+        <p className={shell.eyebrow}>Hypothesis 8</p>
         <h2 id="marketing-title" className={shell.title}>
-          Marketing campaign
+          Marketing channels and campaign
         </h2>
         <p className={styles.question}>{TEST8.question}</p>
+        <div className={m.plan}>
+          <div>
+            <p className={m.planHead}>Campaign objectives, first 90 days</p>
+            <ol>
+              {TEST8.objectives.map((o) => (
+                <li key={o}>{o}</li>
+              ))}
+            </ol>
+          </div>
+          <div>
+            <p className={m.planHead}>Channels</p>
+            <ul>
+              {TEST8.channels.map((c) => (
+                <li key={c}>{c}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </header>
 
       <div ref={pinRef} className={styles.pin} data-test8-pin data-test8-step={v.step}>
@@ -61,7 +79,7 @@ export function MarketingSection() {
                 {TEST8.trades.map((tr, i) => (
                   <li key={tr} style={{ opacity: stagger(t("list"), i, 6) }}>
                     <span className={m.trade}>{tr}</span>
-                    <span className={m.where}>Georgia</span>
+                    <span className={m.where}>Local</span>
                     <s className={m.desk}>Front desk</s>
                     <b className={m.owner}>Owner</b>
                   </li>

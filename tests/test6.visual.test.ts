@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { pricingVisual, TEST6_STEPS } from "@/lib/test6/visual";
+import { fullVisual as pricingVisual, OLD_STEPS as TEST6_STEPS } from "@/lib/test6/visual";
 
 describe("test 6 visual", () => {
   it("has 9 steps with the scene order gauge, compare, invoice x2, log x2, chart x2, invoice", () => {

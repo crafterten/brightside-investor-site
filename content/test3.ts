@@ -7,27 +7,38 @@ export type Industry = {
   facts: Stat[];
   photo: { src: string | null; alt: string; credit?: string; creditUrl?: string };
 };
-export type Test3Step = { kind: "criteria" | "industry" | "caution"; industry?: number };
+/** criteria, or a group of ranked industries (the poor fits ride on the last group) */
+export type Test3Step = { kind: "criteria" | "group"; industries?: number[]; caution?: boolean };
 
 const U = {
-  smbHvac: "https://smbdensity.sitesbytiff.workers.dev/industry/23822/georgia",
-  smbElec: "https://smbdensity.sitesbytiff.workers.dev/industry/23821/georgia",
   contractorMag:
     "https://www.contractormag.com/management/best-practices/article/55395612/mastering-lead-cost-benchmarks-for-plumbing-hvac-success",
   calls99: "https://blog.99calls.com/2026/05/07/lsa-cost-per-lead-by-industry-for-service-contractors/amp/",
   ibis: "https://www.ibisworld.com/us/industry/georgia/plumbers/13340/",
-  stateFarm: "https://athensceo.com/news/2026/05/hail-claims-costly-state-georgia/",
-  liveIns: "https://www.liveinsurancenews.com/georgia-homeowners-deductible/8574483/",
   pipelineon: "https://pipelineon.com/blog/home-service-marketing-benchmarks/",
-  terminix: "https://www.terminix.com/blog/whats-buzzing/worst-termite-states/",
-  uga: "https://fieldreport.caes.uga.edu/news/preventing-termites-in-georgia-homes/",
   localiq: "https://localiq.com/blog/home-services-search-advertising-benchmarks/",
   cube: "https://cubecreative.design/pest-control-marketing-benchmarks-calculator",
-  anf: "https://www.atlantanewsfirst.com/2026/06/25/one-lightning-strike-could-cost-homeowners-tens-thousands-dollars/?outputType=amp",
   clicksGeek: "https://clicksgeek.com/blog/pay-per-lead-services",
-  storm: "https://stormdamage-three.vercel.app/roofing/georgia",
   leadSmart: "https://leadsmartinc.com/news/press-pay-per-call-benchmark-august-2026",
+  // owner profile (national figures, see content/extra/owner-sources.md)
+  absAge:
+    "https://www.ncses.nsf.gov/pubs/nsf25342/assets/relationships-between-business-owner-age-education-and-experience-and-product-innovation/tables/nsf25342-tab002.pdf",
+  cpwrWomen: "https://stacks.cdc.gov/view/cdc/128163/cdc_128163_DS1.pdf",
+  susb: "https://www2.census.gov/programs-surveys/susb/tables/2022/us_state_naics_detailedsizes_2022.txt",
+  jobber: "https://getjobber.com/home-service-trends/",
+  stRisk: "https://servicetitan.com/press/servicetitan-report-finds-74-of-residential-contractors-see-ai-as-key",
+  hcpAi:
+    "https://www.contractormag.com/technology/article/55294441/more-than-70-of-home-service-pros-use-ai-to-cut-admin-work-but-not-field-jobs",
 };
+
+const owner = (id: string, line: string, tags: SourceTag[], name: string, url: string): Stat => ({
+  id,
+  origin: "owner",
+  docLine: line,
+  investorLine: line,
+  tags,
+  sources: [{ name, url }],
+});
 
 const stat = (
   id: string,
@@ -42,7 +53,7 @@ export const TEST3 = {
   criteria: {
     headline: "Three things make a business worth targeting.",
     detail:
-      "We look for urgent jobs worth thousands of dollars, owners who already pay for leads, and enough of these businesses in Georgia to fill a client list.",
+      "We look for urgent jobs worth thousands of dollars, owners who already pay for leads, and enough of these businesses to fill a client list.",
     stats: [
       stat("hvac-jobs", "jobs up to ~$12,000", "HVAC jobs reach about $12,000.", ["Business"], [["Contractor Mag", U.contractorMag]]),
       stat(
@@ -52,16 +63,25 @@ export const TEST3 = {
         ["Other"],
         [["99calls", U.calls99]],
       ),
-      stat(
-        "ga-rank",
-        "Georgia ranks #8 of 52 states by plumbing, heating and AC establishments (Census, 2024)",
-        "Georgia ranks #8 of 52 states by plumbing, heating and AC businesses.",
-        ["Other"],
-        [["SMB density (Census CBP)", U.smbHvac]],
-      ),
     ],
   },
   priceNote: "Suggested prices are our own estimates from these benchmarks, not published figures.",
+  profile: {
+    headline: "Our customer: the owner of a small trade business.",
+    detail:
+      "Hands-on and short on time, already paying for leads, wary of agencies after being burned, and open to tools that save hours.",
+    demographic: [
+      owner("owner-age", "About half of construction business owners who gave their age are 55 or older.", ["Gov"], "NSF and Census, Annual Business Survey", U.absAge),
+      owner("owner-women", "About 1 in 5 construction business owners (20.6%) are women.", ["Academic"], "CPWR, Women in Construction", U.cpwrWomen),
+      owner("owner-size", "About 8 in 10 plumbing, HVAC, electrical, roofing and pest control firms have fewer than 10 employees.", ["Gov"], "Census, Statistics of US Businesses 2022", U.susb),
+      owner("owner-revenue", "Firms with fewer than 5 employees average about $400,000 a year in revenue, and firms with 5 to 9 average about $1.36 million.", ["Gov"], "Census, Statistics of US Businesses 2022", U.susb),
+    ],
+    psychographic: [
+      owner("owner-ai", "About half (52%) of home-service owners already use AI, mostly for quotes and invoices.", ["Business"], "Jobber, 2026 Home Service Trends", U.jobber),
+      owner("owner-risk", "60% of residential contractors call labor and overhead costs the biggest risks to their business.", ["Business"], "ServiceTitan, 2026", U.stRisk),
+      owner("owner-time", "Contractors who use AI get back more than 4 hours a week of admin work.", ["Business"], "Housecall Pro, via Contractor Magazine", U.hcpAi),
+    ],
+  },
   industries: [
     {
       rank: 1,
@@ -69,13 +89,6 @@ export const TEST3 = {
       price: "$50–$90",
       photo: { src: "/industries/hvac.webp", alt: "HVAC technician servicing an outdoor air conditioning unit" },
       facts: [
-        stat(
-          "hvac-rank",
-          "Georgia ranks #8 of 52 states by plumbing, heating and AC establishments (Census, 2024)",
-          "Georgia ranks #8 of 52 states by plumbing, heating and AC businesses.",
-          ["Other"],
-          [["SMB density (Census CBP)", U.smbHvac]],
-        ),
         stat(
           "hvac-close",
           "leads run $30–$90 with 25–40% lead-to-job close rates and jobs up to ~$12,000",
@@ -109,13 +122,6 @@ export const TEST3 = {
           ],
         ),
         stat(
-          "plumb-count",
-          "Georgia has 3,657 plumbing, heating and AC establishments (2024, one Census category that includes HVAC)",
-          "Georgia has 3,657 plumbing, heating and AC businesses, in one Census category that includes HVAC.",
-          ["Other"],
-          [["SMB density (Census CBP)", U.smbHvac]],
-        ),
-        stat(
           "plumb-lsa",
           "Google local ads average $56.90 per lead",
           "Google local ads average $56.90 per lead.",
@@ -131,16 +137,6 @@ export const TEST3 = {
       photo: { src: "/industries/roofing.webp", alt: "Roofing crew replacing shingles on a house" },
       facts: [
         stat(
-          "roof-hail",
-          "State Farm paid ~$110M in Georgia hail claims in 2025; average Atlanta hail claim exceeds $8,200",
-          "State Farm paid about $110M in Georgia hail claims in 2025, and the average Atlanta hail claim is over $8,200.",
-          ["Business"],
-          [
-            ["State Farm via Athens CEO", U.stateFarm],
-            ["Live Insurance News", U.liveIns],
-          ],
-        ),
-        stat(
           "roof-lead",
           "paid-search roofing leads cost $228.15; storms create call spikes small crews can't answer",
           "Paid-search roofing leads cost $228.15, and storms bring call spikes small crews can't answer.",
@@ -155,16 +151,6 @@ export const TEST3 = {
       price: "$30–$60",
       photo: { src: "/industries/pest.webp", alt: "Pest control technician treating the outside of a home" },
       facts: [
-        stat(
-          "pest-rank",
-          'Terminix ranks Georgia #4 nationally for termite services; UGA places Georgia in the "termite belt"',
-          "Terminix ranks Georgia #4 nationally for termite services, and UGA places Georgia in the termite belt.",
-          ["Business", "Academic"],
-          [
-            ["Terminix", U.terminix],
-            ["UGA Extension", U.uga],
-          ],
-        ),
         stat(
           "pest-recurring",
           "74% of revenue is recurring, and a 3-year quarterly-plan customer is worth $1,620+ (NPMA 2025, secondhand)",
@@ -194,13 +180,6 @@ export const TEST3 = {
           ["Other"],
           [["99calls", U.calls99]],
         ),
-        stat(
-          "resto-lightning",
-          "Georgia homeowners filed 4,000 lightning claims in 2025 (4th nationally), averaging over $22,000 each",
-          "Georgia homeowners filed 4,000 lightning claims in 2025, 4th nationally, averaging over $22,000 each.",
-          ["Business"],
-          [["Atlanta News First (Insurance Information Institute)", U.anf]],
-        ),
       ],
     },
     {
@@ -209,13 +188,6 @@ export const TEST3 = {
       price: "$40–$75",
       photo: { src: "/industries/electrical.webp", alt: "Electrician working on a breaker panel" },
       facts: [
-        stat(
-          "elec-count",
-          "3,176 electrical contractor establishments in Georgia (Census, 2024)",
-          "Georgia has 3,176 electrical contractors (Census, 2024).",
-          ["Gov"],
-          [["SMB density (Census CBP)", U.smbElec]],
-        ),
         stat(
           "elec-lsa",
           "Google local ads average $35.70 per lead",
@@ -273,25 +245,15 @@ export const TEST3 = {
           [],
         ),
       },
-      {
-        name: "Roofing, vetted first",
-        stat: stat(
-          "roof-vet",
-          "Georgia requires no state roofing license, bond or exam, so storm chasers can damage your reputation; check reviews first",
-          "Georgia requires no state roofing license, bond or exam, so we check a roofer's reviews before signing them.",
-          ["Other"],
-          [["Storm damage guide", U.storm]],
-        ),
-      },
     ],
   },
   steps: [
     { kind: "criteria" },
-    ...[0, 1, 2, 3, 4, 5].map((i) => ({ kind: "industry" as const, industry: i })),
-    { kind: "caution" },
+    { kind: "group", industries: [0, 1, 2] },
+    { kind: "group", industries: [3, 4, 5], caution: true },
   ] as Test3Step[],
   result: {
     verdict: "Supported.",
-    note: "Start with HVAC and plumbing for steady year-round clients, add roofing before Atlanta's spring hail season, and use pest control and restoration to round out the book.",
+    note: "Start with HVAC and plumbing for steady year-round clients, add roofing before spring hail season, and use pest control and restoration to round out the book.",
   },
 };

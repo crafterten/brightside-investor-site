@@ -4,6 +4,8 @@ import { SECTIONS } from "@/content/sections";
 import { StorySections } from "@/components/sections/StorySections";
 
 const IDS = [
+  "mission",
+  "old-vs-new",
   "intro",
   "problem",
   "service",
@@ -13,6 +15,7 @@ const IDS = [
   "pricing",
   "brand-identity",
   "marketing-campaign",
+  "relationships",
 ];
 
 describe("section outline", () => {

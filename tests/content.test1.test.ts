@@ -15,24 +15,11 @@ describe("test 1 content", () => {
     );
   });
 
-  it("has the six steps in story order", () => {
-    expect(TEST1.steps.map((s) => s.visual)).toEqual([
-      "grid-missed",
-      "grid-callback",
-      "week",
-      "voicemail",
-      "online",
-      "lsa",
-    ]);
+  it("has the three kept steps in story order", () => {
+    expect(TEST1.steps.map((s) => s.visual)).toEqual(["grid-missed", "grid-callback", "lsa"]);
   });
 
   const stats = TEST1.steps.flatMap((s) => s.stats);
-
-  it("shows that most small businesses have a website (owner-added Clutch stat)", () => {
-    const st = stats.find((x) => x.id === "website-83");
-    expect(st?.origin).toBe("owner");
-    expect(st?.docLine).toBe("83% of small businesses now have a website");
-  });
 
   it("every url is in its source", () => {
     for (const st of stats) {
@@ -48,8 +35,9 @@ describe("test 1 content", () => {
 });
 
 describe("intro content", () => {
-  it("has a title and body", () => {
-    expect(INTRO.title).toBe("Our hypothesis tests");
-    expect(INTRO.body.length).toBeGreaterThan(0);
+  it("is the market research plan, one row per hypothesis", () => {
+    expect(INTRO.title).toBe("Market research plan");
+    expect(INTRO.rows.map((r) => r.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+    for (const r of INTRO.rows) expect(r.method && r.why && r.next).toBeTruthy();
   });
 });

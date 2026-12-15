@@ -30,9 +30,9 @@ export function ServiceSection() {
   return (
     <section id="service" className={styles.section} aria-labelledby="service-title">
       <header className={styles.head}>
-        <p className={shell.eyebrow}>Test 2</p>
+        <p className={shell.eyebrow}>Hypothesis 2</p>
         <h2 id="service-title" className={shell.title}>
-          Service
+          Value proposition: our service
         </h2>
         <p className={styles.question}>{TEST2.question}</p>
       </header>
@@ -113,6 +113,15 @@ export function ServiceSection() {
               {s.service && <p className={styles.serviceLine}>{s.service}</p>}
               <h3 className={styles.headline}>{s.headline}</h3>
               {s.detail && <p className={styles.detail}>{s.detail}</p>}
+              {s.picks && (
+                <ul className={styles.picks}>
+                  {s.picks.map(({ group, stat }) => (
+                    <li key={group} data-lit={v.active === group ? "true" : "false"}>
+                      <strong>{TEST2.groups[group].service}.</strong> {stat.investorLine}
+                    </li>
+                  ))}
+                </ul>
+              )}
               {s.stats.length > 0 && <SourceLine stats={s.stats} />}
             </li>
           ))}

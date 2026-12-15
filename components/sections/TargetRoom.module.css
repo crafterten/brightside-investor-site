@@ -87,6 +87,18 @@
   line-height: 1.45;
   color: #e3e1da;
 }
+.cautionHead {
+  margin: 1.1rem 0 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6f9bff;
+}
+.cautionHead + .facts {
+  margin-top: 0.45rem;
+  font-size: clamp(0.88rem, 1.05vw, 1rem);
+  gap: 0.35rem;
+}
 .cardPrice {
   margin: 0.8rem 0 0;
   color: var(--fg);
@@ -108,5 +120,30 @@
   .cardPrice {
     font-size: 0.9rem;
     margin-top: 0.4rem;
+  }
+}
+
+/* owner profile, after the scroll scene so it never has to fit a pinned card */
+.profile {
+  padding: 0 8vw 18vh;
+}
+.profile > h3 {
+  font-size: clamp(1.8rem, 3.6vw, 3rem);
+  line-height: 1.1;
+  max-width: 22ch;
+}
+.profileCols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 5vw;
+  margin-top: 1.5rem;
+  max-width: 72rem;
+}
+.profileCols .facts {
+  font-size: clamp(1rem, 1.25vw, 1.15rem);
+}
+@media (max-width: 760px) {
+  .profileCols {
+    grid-template-columns: 1fr;
   }
 }

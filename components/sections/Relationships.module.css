@@ -1,0 +1,53 @@
+.section {
+  min-height: auto;
+}
+.head {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.2vw, 1.8rem);
+  margin: 4rem 0 1.3rem;
+}
+.grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+.grid li {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  padding: 1.3rem;
+  border-radius: 12px;
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--blue);
+}
+.grid strong {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+}
+.grid p {
+  margin: 0;
+  color: #d6d3ca;
+  line-height: 1.5;
+}
+.grid span {
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+.tactics li {
+  border-top-color: var(--yellow);
+}
+@media (max-width: 1000px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -13,7 +13,7 @@ const DOTS: [x: number, y: number, size: number, dur: number, delay: number][] =
 
 export function IntroSection() {
   return (
-    <SectionShell id="intro" title={INTRO.title}>
+    <SectionShell id="intro" title={INTRO.title} className={styles.section}>
       <div className={styles.dots} aria-hidden="true" data-intro-dots>
         {DOTS.map(([x, y, size, dur, delay], i) => (
           <i
@@ -38,6 +38,29 @@ export function IntroSection() {
           <p key={p}>{p}</p>
         ))}
       </div>
+      <table className={styles.plan}>
+        <thead>
+          <tr>
+            {INTRO.head.map((h) => (
+              <th key={h} scope="col">
+                {h}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {INTRO.rows.map((r) => (
+            <tr key={r.n}>
+              <th scope="row">
+                <span>{r.n}</span> {r.name}
+              </th>
+              <td>{r.method}</td>
+              <td>{r.why}</td>
+              <td>{r.next}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </SectionShell>
   );
 }

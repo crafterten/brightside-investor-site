@@ -25,9 +25,9 @@ describe("test 2 content", () => {
     ]);
   });
 
-  it("has 3 attach steps then one evidence step per group plus speed", () => {
-    expect(TEST2.steps).toHaveLength(9);
-    expect(TEST2.steps.slice(3, 8).map((s) => s.group)).toEqual([0, 1, 2, 3, 4]);
+  it("has 3 attach steps, then every service on one card, then speed", () => {
+    expect(TEST2.steps.map((s) => s.id)).toEqual(["groups", "dock", "ropes", "speed"]);
+    expect(TEST2.steps[2].picks?.map((p) => p.group)).toEqual([0, 1, 2, 3, 4]);
   });
 
   const stats = TEST2.steps.flatMap((s) => s.stats);

@@ -12,7 +12,6 @@ export const TEST7 = {
     { name: "Green", hex: "#00C68D" },
   ],
   steps: [
-    { headline: "Our value proposition", quote: true },
     {
       headline: "The business sits at the center.",
       detail: "The nucleus is the small business we work for. It stays put and keeps doing the work it's good at.",
@@ -26,6 +25,16 @@ export const TEST7 = {
       headline: "The people are the leads.",
       detail: "Each figure on the rings is a customer on the way to the business.",
       swatches: true,
+      sheet: true,
     },
-  ] as { headline: string; detail?: string; quote?: boolean; swatches?: boolean }[],
+  ] as { headline: string; detail?: string; quote?: boolean; swatches?: boolean; sheet?: boolean }[],
+  /** the brand sheet on the last card; the colors are the swatches in the visual */
+  sheet: {
+    name: "Brightside",
+    slogan: "We catch the leads you drop.",
+    fonts: [
+      { use: "Headings", name: "Bricolage Grotesque", css: "var(--font-display)" },
+      { use: "Body text", name: "Instrument Sans", css: "var(--font-text)" },
+    ],
+  },
 };

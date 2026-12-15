@@ -1,15 +1,20 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { TEST8 } from "@/content/test8";
-import { funnel, marketingVisual, TEST8_STEPS } from "@/lib/test8/visual";
+import { funnel, fullVisual as marketingVisual, TEST8_STEPS as CARDS } from "@/lib/test8/visual";
 
 const doc = readFileSync("content/source.md", "utf8").replace(/\\/g, "");
 const urls = new Set(Array.from(doc.matchAll(/\]\((https?:[^)\s]+)\)/g), (m) => m[1]));
 
 describe("test 8 marketing campaign", () => {
-  it("follows the doc's plan", () => expect(doc).toContain(TEST8.plan));
+  // the doc says Georgia; the site now says local, by the owner's request (2026-12-15)
+  it("follows the doc's plan", () => expect(doc).toContain(TEST8.plan.replace("local contractors", "Georgia contractors")));
+  it("has 90-day objectives and named channels", () => {
+    expect(TEST8.objectives).toHaveLength(3);
+    expect(TEST8.channels.length).toBeGreaterThan(2);
+  });
   it("targets the six trades from test 3", () => expect(TEST8.trades).toHaveLength(6));
-  it("has one card per step", () => expect(TEST8.steps).toHaveLength(TEST8_STEPS));
+  it("has one card per step", () => expect(TEST8.steps).toHaveLength(CARDS));
   const stats = TEST8.steps.flatMap((s) => s.stats);
   it("quotes every stat verbatim from the doc", () => {
     for (const st of stats) expect(doc, st.id).toContain(st.docLine);

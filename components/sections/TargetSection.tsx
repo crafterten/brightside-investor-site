@@ -34,9 +34,9 @@ export function TargetSection() {
   return (
     <section id="target-customer" className={styles.section} aria-labelledby="target-title">
       <header className={styles.head}>
-        <p className={shell.eyebrow}>Test 3</p>
+        <p className={shell.eyebrow}>Hypothesis 3</p>
         <h2 id="target-title" className={shell.title}>
-          Target customer
+          Target customer profile
         </h2>
         <p className={styles.question}>{TEST3.question}</p>
       </header>
@@ -44,7 +44,7 @@ export function TargetSection() {
       <div ref={pinRef} className={styles.pin} data-test3-pin data-test3-step={v.step}>
         <div className={styles.visual} data-test3-visual aria-hidden="true">
           <p className={styles.caption}>
-            {v.active >= 0 ? `Ranked target ${v.active + 1} of ${PANES}` : v.step === 7 ? "All six targets" : "Six ranked targets"}
+            {v.active >= 0 ? `Ranked target ${v.active + 1} of ${PANES}` : v.step === 2 ? "All six targets" : "Six ranked targets"}
           </p>
           <div ref={stageRef} className={room.stage} style={{ perspective: `${a}px` }}>
             {wallW > 0 && (
@@ -87,7 +87,7 @@ export function TargetSection() {
 
         <ol className={styles.cards}>
           {TEST3.steps.map((s, k) => {
-            const ind = s.industry !== undefined ? TEST3.industries[s.industry] : null;
+            const inds = (s.industries ?? []).map((i) => TEST3.industries[i]);
             return (
               <li key={k} className={styles.card} data-test3-card={k} data-active={k === v.step ? "true" : "false"}>
                 {s.kind === "criteria" && (
@@ -102,32 +102,36 @@ export function TargetSection() {
                     <SourceLine stats={TEST3.criteria.stats} />
                   </>
                 )}
-                {ind && (
+                {s.kind === "group" && (
                   <>
-                    <p className={styles.serviceTag}>Rank {ind.rank}</p>
-                    <h3 className={styles.headline}>{ind.name}</h3>
-                    <p className={room.cardPrice}>
-                      Suggested price per lead: <strong>{ind.price}</strong> (our estimate)
+                    <p className={styles.serviceTag}>
+                      Ranks {inds[0].rank} to {inds[inds.length - 1].rank}, suggested price per lead (our estimate)
                     </p>
-                    <ul className={room.facts}>
-                      {ind.facts.map((st) => (
-                        <li key={st.id}>{st.investorLine}</li>
-                      ))}
-                    </ul>
-                    <SourceLine stats={ind.facts} />
-                  </>
-                )}
-                {s.kind === "caution" && (
-                  <>
-                    <h3 className={styles.headline}>{TEST3.caution.headline}</h3>
-                    <ul className={room.facts}>
-                      {TEST3.caution.items.map((c) => (
-                        <li key={c.name}>
-                          <strong>{c.name}.</strong> {c.stat.investorLine}
+                    <ul className={styles.picks}>
+                      {inds.map((ind) => (
+                        <li key={ind.name} data-lit={v.active === ind.rank - 1 ? "true" : "false"}>
+                          <strong>
+                            #{ind.rank} {ind.name}, {ind.price}.
+                          </strong>{" "}
+                          {ind.facts[0].investorLine}
                         </li>
                       ))}
                     </ul>
-                    <SourceLine stats={TEST3.caution.items.map((c) => c.stat)} />
+                    {s.caution && (
+                      <>
+                        <p className={room.cautionHead}>{TEST3.caution.headline}</p>
+                        <ul className={room.facts}>
+                          {TEST3.caution.items.map((c) => (
+                            <li key={c.name}>
+                              <strong>{c.name}.</strong> {c.stat.investorLine}
+                            </li>
+                          ))}
+                        </ul>
+                      </>
+                    )}
+                    <SourceLine
+                      stats={[...inds.map((ind) => ind.facts[0]), ...(s.caution ? TEST3.caution.items.map((c) => c.stat) : [])]}
+                    />
                   </>
                 )}
               </li>
@@ -142,6 +146,30 @@ export function TargetSection() {
         </p>
         <p className={styles.note}>{TEST3.result.note}</p>
         <p className={room.priceNote}>{TEST3.priceNote}</p>
+      </div>
+
+      <div className={room.profile} data-test3-profile>
+        <h3 className={shell.title}>{TEST3.profile.headline}</h3>
+        <p className={styles.note}>{TEST3.profile.detail}</p>
+        <div className={room.profileCols}>
+          <div>
+            <p className={room.cautionHead}>Demographics</p>
+            <ul className={room.facts}>
+              {TEST3.profile.demographic.map((st) => (
+                <li key={st.id}>{st.investorLine}</li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p className={room.cautionHead}>Psychographics</p>
+            <ul className={room.facts}>
+              {TEST3.profile.psychographic.map((st) => (
+                <li key={st.id}>{st.investorLine}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <SourceLine stats={[...TEST3.profile.demographic, ...TEST3.profile.psychographic]} />
       </div>
     </section>
   );

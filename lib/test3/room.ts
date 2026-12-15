@@ -1,4 +1,9 @@
-export const TEST3_STEPS = 8;
+import { regroup } from "@/lib/regroup";
+
+/** Cards: overview, ranks 1-3, ranks 4-6 and poor fits (then pull back out). The owner profile follows the section. */
+export const GROUPS = [[0], [1, 2, 3], [4, 5, 6, 7]] as const;
+export const TEST3_STEPS = GROUPS.length;
+export const OLD_STEPS = 8;
 export const PANES = 6;
 
 export type RoomView = {
@@ -20,7 +25,13 @@ const ease = (local: number) => smooth(clamp01(local / 0.6));
  * Step 0: overview. Step 1: move inside facing pane 0. Steps 2-6: turn to panes 1-5. Step 7: pull back out.
  */
 export function roomView(progress: number): RoomView {
-  const p = Math.min(TEST3_STEPS, Math.max(0, progress));
+  const { step, old } = regroup(progress, GROUPS);
+  return { ...fullView(old), step };
+}
+
+/** The original full-length timeline, kept for its tests. */
+export function fullView(progress: number): RoomView {
+  const p = Math.min(OLD_STEPS, Math.max(0, progress));
   const step = p === 0 ? 0 : Math.ceil(p) - 1;
   const e = ease(p - step);
   if (step === 0) return { step, angle: 0, pull: 1, active: -1 };

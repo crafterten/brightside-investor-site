@@ -27,9 +27,9 @@ export function MvpSection() {
 
   return (
     <section ref={ref} id="mvp" className={`${shell.section} ${styles.section}`} aria-labelledby="mvp-title">
-      <p className={shell.eyebrow}>Test 5</p>
+      <p className={shell.eyebrow}>Hypothesis 5</p>
       <h2 id="mvp-title" className={shell.title}>
-        MVP
+        MVP and product-market fit
       </h2>
       <p className={styles.question}>{TEST5.question}</p>
 
@@ -71,6 +71,16 @@ export function MvpSection() {
           <p className={styles.plan}>{TEST5.plan}.</p>
         </div>
       </div>
+
+      <h3 className={styles.fitHead}>{TEST5.fitHead}</h3>
+      <ul className={styles.fit}>
+        {TEST5.fit.map((f) => (
+          <li key={f.measure}>
+            <strong>{f.measure}</strong>
+            <span>{f.target}</span>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { pitchVisual, TEST4_STEPS, LINE_EDIT_STEP } from "@/lib/test4/pitch";
+import { fullVisual as pitchVisual, OLD_STEPS as TEST4_STEPS, LINE_EDIT_STEP } from "@/lib/test4/pitch";
 
 describe("test 4 pitch card", () => {
   it("has 7 steps and edits each of the 5 lines at its own step", () => {

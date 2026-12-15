@@ -16,7 +16,12 @@ export type ServiceVisualState = {
   active: number;
 };
 
-export const TEST2_STEPS = 9;
+import { regroup } from "@/lib/regroup";
+
+/** Cards: customer groups, Brightside docks, every service in turn, answering fast. */
+export const GROUPS = [[0], [1], [2, 3, 4, 5, 6, 7], [8]] as const;
+export const TEST2_STEPS = GROUPS.length;
+export const OLD_STEPS = 9;
 export const CENTER: Pt = { x: 50, y: 50 };
 export const BUSINESS_R = 12;
 export const GROUP_R = 10;
@@ -35,7 +40,13 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
 /** Pure: the Test 2 scene at scroll progress p in [0, 9]. Integer p = k shows step k's finished state. */
 export function serviceVisual(progress: number): ServiceVisualState {
-  const p = Math.min(TEST2_STEPS, Math.max(0, progress));
+  const { step, old } = regroup(progress, GROUPS);
+  return { ...fullVisual(old), step };
+}
+
+/** The original full-length timeline, kept for its tests. */
+export function fullVisual(progress: number): ServiceVisualState {
+  const p = Math.min(OLD_STEPS, Math.max(0, progress));
   const step = p === 0 ? 0 : Math.ceil(p) - 1;
   const e = ease(p - step);
 

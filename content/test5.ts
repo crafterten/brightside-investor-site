@@ -10,6 +10,14 @@ export const TEST5 = {
     { label: "Steady cash flow, or referrals to other businesses", note: "Once that happens" },
     { label: "Scale", note: "Then" },
   ],
+  /** how we will know the MVP fits the market; the targets are ours, set for the first 90 days */
+  fitHead: "How we'll measure product-market fit",
+  fit: [
+    { measure: "Owners stay", target: "8 of 10 clients still active after 90 days, with no contract holding them" },
+    { measure: "Leads keep coming", target: "At least 1 billed lead per client every week" },
+    { measure: "Owners refer us", target: "1 in 3 clients refers another business" },
+    { measure: "Owners would miss us", target: "40% or more say they'd be very disappointed to lose Brightside (the Sean Ellis test)" },
+  ],
   /** set when the MVP site is live */
   url: null as string | null,
 };

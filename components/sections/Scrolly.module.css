@@ -209,3 +209,27 @@
 .scene g {
   transition: opacity 0.3s ease;
 }
+
+/* merged cards that list several items, e.g. every service on one card */
+.picks {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+  font-size: clamp(0.88rem, 1.05vw, 1rem);
+  line-height: 1.4;
+  color: #c9c6bd;
+}
+.picks li {
+  padding-left: 0.7rem;
+  border-left: 2px solid #2a3552;
+  transition: border-color 0.25s ease, color 0.25s ease;
+}
+.picks li[data-lit="true"] {
+  border-color: var(--green);
+  color: var(--fg);
+}
+.picks strong {
+  color: var(--fg);
+}

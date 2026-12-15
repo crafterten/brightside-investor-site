@@ -98,104 +98,6 @@ export const TEST1: Test1Content = {
       ],
     },
     {
-      id: "week",
-      visual: "week",
-      headline: "18% of calls go unanswered on weekdays and 41% on weekends.",
-      detail:
-        "Nearly 1 in 8 trades calls (10.7% to 12.1%) happen after business hours or on weekends, and most contractors stop answering new calls after 5 p.m.",
-      stats: [
-        {
-          id: "weekend-41",
-          docLine:
-            "18% of home-services calls go unanswered on weekdays vs. 41% on weekends",
-          investorLine:
-            "18% of calls go unanswered on weekdays. On weekends, 41% do.",
-          tags: ["Business"],
-          sources: [{ name: "ServiceTitan", url: URL.stWeekend }],
-        },
-        {
-          id: "after-hours",
-          docLine:
-            "10.7%–12.1% of trades calls (nearly 1 in 8) arrive after hours or on weekends, in every season",
-          investorLine:
-            "Nearly 1 in 8 trades calls arrive after hours or on weekends, in every season.",
-          tags: ["Business"],
-          sources: [{ name: "ServiceTitan", url: URL.stCallTrends }],
-        },
-        {
-          id: "after-5",
-          docLine:
-            "Most contracting businesses effectively stop answering new calls after 5 p.m.",
-          investorLine:
-            "Most contractors stop answering new calls after 5 p.m.",
-          tags: ["Business"],
-          sources: [{ name: "ServiceTitan", url: URL.stSuperior }],
-        },
-      ],
-    },
-    {
-      id: "voicemail",
-      visual: "voicemail",
-      headline: "Fewer than 3% of callers leave a voicemail.",
-      detail: "A missed call is unlikely to ever turn into a lead.",
-      stats: [
-        {
-          id: "voicemail-3",
-          docLine:
-            "Fewer than 3% of callers leave a voicemail on a contractor's machine (Invoca data, secondhand)",
-          investorLine: "Fewer than 3% of callers leave a voicemail.",
-          tags: ["Other"],
-          sources: [{ name: "Callingly", url: URL.callingly }],
-        },
-      ],
-    },
-    {
-      id: "online",
-      visual: "online",
-      headline:
-        "83% of small businesses have a website and 85% have a Google Business Profile, but only 41% and 35% actively keep them up.",
-      detail:
-        "Customers decide fast: 75% choose a local business in under 30 minutes, and 72% look at three or fewer businesses.",
-      stats: [
-        {
-          id: "website-83",
-          origin: "owner",
-          docLine: "83% of small businesses now have a website",
-          investorLine: "83% of small businesses have a website.",
-          tags: ["Business"],
-          sources: [
-            {
-              name: "Clutch, State of Small Business Websites 2025",
-              url: "https://clutch.co/resources/state-of-small-business-websites-2025",
-            },
-          ],
-        },
-        {
-          id: "gbp-35",
-          docLine:
-            "85% of small businesses have a Google Business Profile, but only 35% actively keep it up; only 41% have an active website",
-          investorLine:
-            "85% of small businesses have a Google Business Profile, but only 35% actively keep it up, and only 41% actively keep up their website.",
-          tags: ["Business"],
-          sources: [
-            {
-              name: "BrightLocal SMB Marketing Report 2026",
-              url: URL.brightlocal,
-            },
-          ],
-        },
-        {
-          id: "choose-30",
-          docLine:
-            "75% of consumers choose a local business in under 30 minutes; 72% look at three or fewer businesses",
-          investorLine:
-            "75% choose a local business in under 30 minutes, and 72% look at three or fewer.",
-          tags: ["Business"],
-          sources: [{ name: "BrightLocal", url: URL.brightlocal }],
-        },
-      ],
-    },
-    {
       id: "lsa",
       visual: "lsa",
       headline: "Missed calls now cost money directly.",
@@ -231,6 +133,6 @@ export const TEST1: Test1Content = {
   ],
   result: {
     verdict: "Supported.",
-    note: "Businesses miss close to half their calls, most missed callers never hear back, and the gaps are widest after hours and online. Several of these sources sell tools for this problem, so we read the data as strong but not neutral.",
+    note: "Businesses miss close to half their calls, most missed callers never hear back, and Google now charges for some of those misses. Several of these sources sell tools for this problem, so we read the data as strong but not neutral.",
   },
 };

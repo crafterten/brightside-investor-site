@@ -8,9 +8,10 @@ const stat = (
   sources: [string, string][],
 ): Stat => ({ id, docLine, investorLine, tags, sources: sources.map(([name, url]) => ({ name, url })) });
 
-export const TEST8 = {
+/** The full research, one card per point. The site shows the shortened TEST8 below. */
+const FULL = {
   question: "Can we reach the owners who need this?",
-  plan: "cold-call the owners of Georgia contractors on the section 3 list, not the front desk, since owners make marketing decisions alone. Open with the Google missed-call charge, follow up by text and email, and ask every signed client for referrals.",
+  plan: "cold-call the owners of local contractors on the section 3 list, not the front desk, since owners make marketing decisions alone. Open with the Google missed-call charge, follow up by text and email, and ask every signed client for referrals.",
   trades: ["HVAC", "Plumbing", "Roofing", "Pest control", "Restoration", "Electrical"],
   opener: "Google now bills you for some of the calls you miss.",
   sequence: ["Call the owner", "Text", "Email", "Follow-up email"],
@@ -18,7 +19,7 @@ export const TEST8 = {
     {
       headline: "We call the owner directly.",
       detail:
-        "Our list is Georgia contractors in the six trades from Test 3. Owners make marketing decisions alone, so the call goes straight to them.",
+        "Our list is local contractors in the six trades from our target customer profile. Owners make marketing decisions alone, so the call goes straight to them.",
       stats: [] as Stat[],
     },
     {
@@ -150,4 +151,31 @@ export const TEST8 = {
     verdict: "Partly supported.",
     note: "Most cold-calling and cold-email benchmarks come from B2B software sales, not calls to local contractors. Treat them as rough guides.",
   },
+};
+
+/** Four cards: call the owner, the opener, list and timing, follow-up and referrals. */
+const S = FULL.steps;
+export const TEST8 = {
+  ...FULL,
+  /** our own first-90-day targets, from the dial math on the third card; not published figures */
+  objectives: [
+    "Book 10 owner meetings in the first 90 days, about 3,000 dials to a verified list.",
+    "Sign our first 3 paying clients from those meetings.",
+    "Send every owner we reach to our website, where they can see our services, pricing and example automations.",
+  ],
+  /** where we reach owners (place) */
+  channels: ["Phone calls to the owner", "Text and email follow-up", "Our website", "Client referrals"],
+  steps: [
+    S[0],
+    S[1],
+    {
+      headline: "A clean list matters more than more dials, and we call when owners pick up.",
+      detail: S[2].detail,
+      stats: [...S[2].stats.slice(1, 3), ...S[3].stats.slice(0, 2)],
+    },
+    {
+      headline: "Every call gets a text and an email, and every client is asked for referrals.",
+      stats: [S[4].stats[0], S[4].stats[2], S[5].stats[0]],
+    },
+  ],
 };

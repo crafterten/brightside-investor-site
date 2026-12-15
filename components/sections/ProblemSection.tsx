@@ -36,9 +36,9 @@ export function ProblemSection() {
   return (
     <section id="problem" className={styles.section} aria-labelledby="problem-title">
       <header className={styles.head}>
-        <p className={shell.eyebrow}>Test 1</p>
+        <p className={shell.eyebrow}>Hypothesis 1</p>
         <h2 id="problem-title" className={shell.title}>
-          Problem
+          Value proposition: the problem
         </h2>
         <p className={styles.question}>{TEST1.question}</p>
       </header>

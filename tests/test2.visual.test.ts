@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { serviceVisual, ropePoints, DOCK, TEST2_STEPS } from "@/lib/test2/visual";
+import { fullVisual as serviceVisual, ropePoints, DOCK, OLD_STEPS as TEST2_STEPS } from "@/lib/test2/visual";
 
 describe("serviceVisual", () => {
   it("has 9 steps", () => expect(TEST2_STEPS).toBe(9));

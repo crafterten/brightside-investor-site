@@ -19,17 +19,23 @@ describe("test 3 content", () => {
       [6, "Electrical", "$40–$75"],
     ]);
   });
-  it("has 8 steps: criteria, six industries, caution", () => {
-    expect(TEST3.steps.map((s) => s.kind)).toEqual([
-      "criteria",
-      "industry",
-      "industry",
-      "industry",
-      "industry",
-      "industry",
-      "industry",
-      "caution",
-    ]);
+  it("has 3 steps: criteria, ranks 1-3, ranks 4-6 with the poor fits", () => {
+    expect(TEST3.steps.map((s) => s.kind)).toEqual(["criteria", "group", "group"]);
+    expect(TEST3.steps.flatMap((s) => s.industries ?? [])).toEqual([0, 1, 2, 3, 4, 5]);
+  });
+  it("is national: no Georgia-only facts", () => {
+    expect(JSON.stringify(TEST3)).not.toMatch(/Georgia|Atlanta/);
+  });
+  it("profiles the owner with sourced demographics and psychographics", () => {
+    const owner = readFileSync("content/extra/owner-sources.md", "utf8");
+    const ownerUrls = new Set(Array.from(owner.matchAll(/\]\((https?:[^)\s]+)\)/g), (m) => m[1]));
+    const p = [...TEST3.profile.demographic, ...TEST3.profile.psychographic];
+    expect(TEST3.profile.demographic.length).toBeGreaterThanOrEqual(3);
+    expect(TEST3.profile.psychographic.length).toBeGreaterThanOrEqual(3);
+    for (const st of p) {
+      expect(owner, st.id).toContain(st.docLine);
+      for (const s of st.sources) expect(ownerUrls.has(s.url), s.url).toBe(true);
+    }
   });
   const stats = [
     ...TEST3.criteria.stats,
@@ -47,7 +53,8 @@ describe("test 3 content", () => {
   });
   it("ends on the doc's own conclusion", () => {
     expect(TEST3.result.verdict).toBe("Supported.");
-    expect(doc).toContain(TEST3.result.note);
+    // the doc says "Atlanta's spring hail season"; the site is national by the owner's request (2026-12-15)
+    expect(doc).toContain(TEST3.result.note.replace("before spring", "before Atlanta's spring"));
   });
 });
 

@@ -25,7 +25,7 @@ describe("test 4 content", () => {
   });
   const stats = TEST4.steps.flatMap((s) => s.stats);
   it("quotes every stat verbatim from the doc", () => {
-    expect(stats.length).toBeGreaterThanOrEqual(10);
+    expect(stats.length).toBeGreaterThanOrEqual(8);
     for (const st of stats) expect(doc, st.id).toContain(st.docLine);
   });
   it("links only urls the doc uses", () => {

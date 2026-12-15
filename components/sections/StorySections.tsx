@@ -1,5 +1,8 @@
 import { SECTIONS } from "@/content/sections";
 import { IntroSection } from "./IntroSection";
+import { OldVsNewSection } from "./OldVsNewSection";
+import { MissionSection } from "./MissionSection";
+import { RelationshipsSection } from "./RelationshipsSection";
 import { ProblemSection } from "./ProblemSection";
 import { ServiceSection } from "./ServiceSection";
 import { TargetSection } from "./TargetSection";
@@ -15,6 +18,9 @@ export function StorySections() {
   return (
     <>
       {SECTIONS.map((s) => {
+        if (s.id === "mission") return <MissionSection key={s.id} />;
+        if (s.id === "old-vs-new") return <OldVsNewSection key={s.id} />;
+        if (s.id === "relationships") return <RelationshipsSection key={s.id} />;
         if (s.id === "intro") return <IntroSection key={s.id} />;
         if (s.id === "problem") return <ProblemSection key={s.id} />;
         if (s.id === "service") return <ServiceSection key={s.id} />;

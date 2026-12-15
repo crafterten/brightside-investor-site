@@ -37,9 +37,9 @@ export function PricingSection() {
   return (
     <section id="pricing" className={styles.section} aria-labelledby="pricing-title">
       <header className={styles.head}>
-        <p className={shell.eyebrow}>Test 6</p>
+        <p className={shell.eyebrow}>Hypothesis 6</p>
         <h2 id="pricing-title" className={shell.title}>
-          Pricing
+          Pricing strategy
         </h2>
         <p className={styles.question}>{TEST6.question}</p>
       </header>

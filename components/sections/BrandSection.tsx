@@ -28,7 +28,7 @@ export function BrandSection() {
   return (
     <section id="brand-identity" className={styles.section} aria-labelledby="brand-title">
       <header className={styles.head}>
-        <p className={shell.eyebrow}>Test 7</p>
+        <p className={shell.eyebrow}>Hypothesis 7</p>
         <h2 id="brand-title" className={shell.title}>
           Brand identity
         </h2>
@@ -37,7 +37,7 @@ export function BrandSection() {
 
       <div ref={pinRef} className={styles.pin} data-test7-pin data-test7-step={v.step}>
         <div className={styles.visual} data-test7-visual aria-hidden="true">
-          <p className={styles.caption}>{v.step === 3 ? "Logo and color scheme" : "The logo"}</p>
+          <p className={styles.caption}>{v.step === 2 ? "Logo and color scheme" : "The logo"}</p>
           <div className={styles.canvas}>
             <div
               className={b.logoWrap}
@@ -115,6 +115,22 @@ export function BrandSection() {
                 <h3 className={styles.headline}>{s.headline}</h3>
               )}
               {s.detail && <p className={styles.detail}>{s.detail}</p>}
+              {s.sheet && (
+                <dl className={b.sheet}>
+                  <dt>Name</dt>
+                  <dd>{TEST7.sheet.name}</dd>
+                  <dt>Slogan</dt>
+                  <dd>{TEST7.sheet.slogan}</dd>
+                  {TEST7.sheet.fonts.map((f) => (
+                    <div key={f.name}>
+                      <dt>{f.use}</dt>
+                      <dd style={{ fontFamily: f.css }}>{f.name}</dd>
+                    </div>
+                  ))}
+                  <dt>Colors</dt>
+                  <dd>{TEST7.swatches.map((s) => s.name).join(", ")}, on black</dd>
+                </dl>
+              )}
             </li>
           ))}
         </ol>

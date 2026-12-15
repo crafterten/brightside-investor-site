@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { roomView, TEST3_STEPS } from "@/lib/test3/room";
+import { fullView as roomView, OLD_STEPS as TEST3_STEPS } from "@/lib/test3/room";
 
 describe("roomView", () => {
   it("has 8 steps", () => expect(TEST3_STEPS).toBe(8));

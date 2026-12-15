@@ -20,9 +20,9 @@ export function PreferencesSection() {
   return (
     <section id="customer-preferences" className={styles.section} aria-labelledby="prefs-title">
       <header className={styles.head}>
-        <p className={shell.eyebrow}>Test 4</p>
+        <p className={shell.eyebrow}>Hypothesis 4</p>
         <h2 id="prefs-title" className={shell.title}>
-          Customer preferences
+          Consumer behavior and customer preferences
         </h2>
         <p className={styles.question}>{TEST4.question}</p>
       </header>
